@@ -1,9 +1,11 @@
+default: help
+
 ## ==== Zensical =======================================================================================================
 
-serve:
+serve:  ## Serve the docs dev site locally
 	@uv run zensical serve --config-file zensical.toml
 
-build:
+build:  ## Build the docs site
 	@uv run zensical build --config-file zensical.toml
 
 

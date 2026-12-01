@@ -102,3 +102,29 @@ spec:
               valueFrom: {secretKeyRef: {name: {{ $.Values.provider.apiKeySecret | quote }}, key: {{ $.Values.provider.apiKeySecretKey | quote }}}}
             {{- end }}
 {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: muninn-web
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: muninn-web}}
+  template:
+    metadata: {labels: {app: muninn-web}}
+    spec:
+      containers:
+        - name: web
+          image: {{ .Values.webUi.image | quote }}
+          ports: [{name: http, containerPort: 80}]
+          readinessProbe: {httpGet: {path: /, port: http}}
+          livenessProbe: {httpGet: {path: /, port: http}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: muninn-web
+spec:
+  type: ClusterIP
+  selector: {app: muninn-web}
+  ports: [{name: http, port: 80, targetPort: http}]

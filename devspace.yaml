@@ -44,13 +44,20 @@ deployments:
           mode: fake
         global:
           publicHostname: ${MUNINN_PUBLIC_HOSTNAME}
+        webUi:
+          image: local-ui:latest
         postgresql:
           authMethod: trust
+
 images:
   muninn:
     image: muninn:latest
     dockerfile: api/Dockerfile
     context: .
+  local-ui:
+    image: local-ui:latest
+    dockerfile: web-ui/Dockerfile
+    context: web-ui
 dev:
   api:
     labelSelector:

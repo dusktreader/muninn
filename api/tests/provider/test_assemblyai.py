@@ -175,11 +175,75 @@ async def _test_summarize_requests_strict_structured_output_for_gemma() -> None:
 
 
 @pytest.mark.unit
-def test_summarize_accepts_null_overview_and_empty_sections() -> None:
-    run(_test_summarize_accepts_null_overview_and_empty_sections)
+def test_summarize_retries_transient_invalid_response() -> None:
+    run(_test_summarize_retries_transient_invalid_response)
 
 
-async def _test_summarize_accepts_null_overview_and_empty_sections() -> None:
+async def _test_summarize_retries_transient_invalid_response() -> None:
+    responses = iter([
+        {"choices": []},
+        {
+            "choices": [
+                {
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "overview": {
+                                    "text": "They agreed to schedule a follow-up.",
+                                    "evidence_span_ids": ["segment-1"],
+                                    "confidence": "certain",
+                                    "owner": None,
+                                    "due_date": None,
+                                },
+                                "key_topics": [],
+                                "decisions": [],
+                                "action_items": [],
+                            }
+                        )
+                    }
+                }
+            ]
+        },
+    ])
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=next(responses))
+
+    provider = AssemblyAIProvider(
+        "assembly-secret",
+        "universal-3-5-pro",
+        "gemma-4-31b",
+        transport=httpx.MockTransport(handler),
+    )
+    transcript = TranscriptResult.model_validate(
+        {
+            "segments": [
+                {
+                    "evidence_id": "segment-1",
+                    "speaker": "Speaker 1",
+                    "start_seconds": 0,
+                    "end_seconds": 1,
+                    "text": "Let's schedule a follow-up.",
+                }
+            ],
+            "provider": "assemblyai",
+            "model": "universal-3-5-pro",
+        }
+    )
+    try:
+        result = await provider.summarize(transcript, "gemma-4-31b")
+    finally:
+        await provider.aclose()
+
+    assert result.overview is not None
+
+
+@pytest.mark.unit
+def test_summarize_rejects_empty_summary() -> None:
+    run(_test_summarize_rejects_empty_summary)
+
+
+async def _test_summarize_rejects_empty_summary() -> None:
     async def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
             200,
@@ -209,14 +273,10 @@ async def _test_summarize_accepts_null_overview_and_empty_sections() -> None:
     )
     transcript = TranscriptResult(segments=[], provider="assemblyai", model="universal-3-5-pro")
     try:
-        result = await provider.summarize(transcript, "gemma-4-31b")
+        with pytest.raises(ValueError, match="empty summary"):
+            await provider.summarize(transcript, "gemma-4-31b")
     finally:
         await provider.aclose()
-
-    assert result.overview is None
-    assert result.key_topics == []
-    assert result.decisions == []
-    assert result.action_items == []
 
 
 @pytest.mark.unit

@@ -39,3 +39,5 @@ jobManager:
   image: muninn:latest
 workers:
   image: muninn:latest
+webUi:
+  image: muninn-web:latest

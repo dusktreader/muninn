@@ -122,7 +122,6 @@ function AuthenticationGate() {
           setError(reason instanceof Error ? reason.message : "Sign-in could not be started.");
         });
       }} type="button">Sign in</button>
-      <button className="sign-out" onClick={() => signOut()} type="button">Sign out</button>
     </section>
   </main>;
 }

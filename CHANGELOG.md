@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   releases.
 - Add idempotent NATS JetStream and Object Store provisioning during Helm
   deployments.
+- Add a containerized web UI deployment and local DevSpace image build.
+- Add Python helpers for local development startup, shutdown, secrets, logs, and
+  Keycloak setup.
+- Add user-facing documentation, quickstart guidance, and web branding assets.
 
 ### Changed
 
@@ -21,11 +25,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Simplify Helm deployment around chart defaults, removing environment-specific
   values profiles.
 - Add repository-wide dependency synchronization targets.
+- Replace inline shell-based local development workflows with reusable Python
+  helpers and improve component Makefile dispatch.
+- Extend the Helm deployment with the web UI service and runtime image settings.
 
 ### Fixed
 
 - Handle optional artifact grant secrets safely and preserve SQLite playback
   lock row counts.
+- Retry transient invalid AssemblyAI summaries and reject empty summary results.
 
 ## v0.1.0 - 2026-11-20
 

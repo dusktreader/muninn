@@ -2661,6 +2661,7 @@ export function App({ session }: { session: AuthSession }) {
           </nav>}
         </div>
         <div className="identity"><span>Signed in as</span><strong>{session.displayName}</strong>{session.onLogout && <button className="sign-out" onClick={session.onLogout} type="button">Sign out</button>}</div>
+        <img className="app-logo" src="/muninn-logo.png" alt="Muninn logo" />
       </header>
     <main className="app-main">
       <Routes>
