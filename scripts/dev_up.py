@@ -54,6 +54,7 @@ def api_ready(address: str) -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Start the local Muninn DevSpace session and web client.")
     parser.add_argument("namespace")
+    parser.add_argument("port", type=int)
     args = parser.parse_args()
 
     if running_devspace(args.namespace):
@@ -76,31 +77,42 @@ def main() -> int:
             args.namespace,
         ],
         cwd=root,
+        start_new_session=True,
     )
     web: subprocess.Popen[bytes] | None = None
+    cleaned = False
 
-    def cleanup(*_: object) -> None:
-        if web is not None and web.poll() is None:
-            web.terminate()
+    def stop(process: subprocess.Popen[bytes], timeout: float) -> None:
+        if process.poll() is not None:
+            return
+        try:
+            os.killpg(process.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            return
+        try:
+            process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
             try:
-                web.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                web.kill()
-                web.wait(timeout=5)
-        if devspace.poll() is None:
-            devspace.send_signal(signal.SIGINT)
-            try:
-                devspace.wait(timeout=15)
-            except subprocess.TimeoutExpired:
-                devspace.terminate()
-                try:
-                    devspace.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    devspace.kill()
-                    devspace.wait(timeout=5)
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            process.wait(timeout=5)
 
-    signal.signal(signal.SIGINT, cleanup)
-    signal.signal(signal.SIGTERM, cleanup)
+    def cleanup() -> None:
+        nonlocal cleaned
+        if cleaned:
+            return
+        cleaned = True
+        if web is not None:
+            stop(web, 5)
+        stop(devspace, 15)
+
+    def handle_signal(signum: int, _: object) -> None:
+        cleanup()
+        raise SystemExit(128 + signum)
+
+    signal.signal(signal.SIGINT, handle_signal)
+    signal.signal(signal.SIGTERM, handle_signal)
 
     address = None
     for _ in range(120):
@@ -116,9 +128,10 @@ def main() -> int:
 
     console.print(f"[green]Muninn API is ready at http://{address}:5000.[/green]")
     web = subprocess.Popen(
-        ["corepack", "pnpm", "dev", "--host", "0.0.0.0", "--port", "4173"],
+        ["corepack", "pnpm", "dev", "--host", "0.0.0.0", "--port", str(args.port), "--strictPort"],
         cwd=root / "web-ui",
         env={**os.environ, "MUNINN_API_PROXY_TARGET": f"http://{address}:5000"},
+        start_new_session=True,
     )
     result = devspace.wait()
     cleanup()

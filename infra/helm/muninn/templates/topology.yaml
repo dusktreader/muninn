@@ -1,3 +1,38 @@
+{{- if .Values.qaDeployment }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .Values.provider.apiKeySecret | quote }}
+type: Opaque
+stringData:
+  {{ .Values.provider.apiKeySecretKey }}: e2e-test-key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: muninn-fake-provider
+spec:
+  selector: {app: muninn-fake-provider}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: muninn-fake-provider
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: muninn-fake-provider}}
+  template:
+    metadata: {labels: {app: muninn-fake-provider}}
+    spec:
+      containers:
+        - name: fake-provider
+          image: {{ .Values.workers.image | quote }}
+          command: ["python", "tests/e2e/fake_provider_service.py"]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /docs, port: 8080}}
+---
+{{- end }}
 {{- if .Values.postgresql.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -76,18 +111,27 @@ spec:
       annotations:
         checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
     spec:
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: muninn-minio}
+        - name: runtime-secrets
+          secret: {secretName: muninn-runtime}
       containers:
         - name: minio
           image: {{ .Values.minio.image | quote }}
           args: ["server", "/data", "--console-address", ":9001"]
           ports: [{containerPort: 9000}, {containerPort: 9001}]
           env:
-            - name: MINIO_ROOT_USER
-              valueFrom: {secretKeyRef: {name: muninn-runtime, key: MUNINN_OBJECT_STORE_ACCESS_KEY}}
-            - name: MINIO_ROOT_PASSWORD
-              valueFrom: {secretKeyRef: {name: muninn-runtime, key: MUNINN_OBJECT_STORE_SECRET_KEY}}
-          volumeMounts: [{name: data, mountPath: /data}]
-      volumes: [{name: data, persistentVolumeClaim: {claimName: muninn-minio}}]
+            - name: MINIO_ROOT_USER_FILE
+              value: /var/run/secrets/muninn/runtime/object_store_access_key
+            - name: MINIO_ROOT_PASSWORD_FILE
+              value: /var/run/secrets/muninn/runtime/object_store_secret_key
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
 {{- end }}
 ---
 {{- if .Values.nats.enabled }}

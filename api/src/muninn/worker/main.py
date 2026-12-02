@@ -10,7 +10,7 @@ from nats.aio.client import Client as NATS
 from muninn.config import service_settings
 from muninn.constants import ProcessingState
 from muninn.logging import log_buzz_error, log_error
-from muninn.provider import AssemblyAIProvider, FakeProcessingProvider
+from muninn.provider import AssemblyAIProvider
 from muninn.queue.contracts import CompletionEvent, JobMessage
 from muninn.queue.exceptions import ObjectStoreUnavailableError, ObjectStoreUnavailableErrors, QueueError
 from muninn.queue.manager import CONSUMER_IDLE_INTERVAL_SECONDS, SUBSCRIPTION_FETCH_TIMEOUT_SECONDS, QueueManager
@@ -112,7 +112,7 @@ async def run() -> None:
         bucket = await jetstream.object_store(service_settings.object_store_bucket)
         object_store = JetStreamObjectStore(bucket, service_settings.object_store_bucket)
         queue = QueueManager(jetstream=jetstream, object_store=object_store)
-        provider = FakeProcessingProvider() if service_settings.provider_mode == "fake" else AssemblyAIProvider.from_settings()
+        provider = AssemblyAIProvider.from_settings()
         try:
             await process_jobs(queue, Worker.from_dependencies(object_store, provider))
         finally:

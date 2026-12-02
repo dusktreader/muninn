@@ -1,7 +1,5 @@
 default: help
 
-DEVSPACE_NS ?= muninn-local
-
 ## ==== Quality Control ================================================================================================
 
 qa: qa/full  ## Shortcut for qa/full
@@ -19,10 +17,29 @@ qa/mobile:  ## Run mobile quality checks
 	$(MAKE) -C mobile-ui qa
 
 
+## ==== Container Images ================================================================================================
+
+images/build:  ## Build separate API and web UI images
+	docker build --tag muninn-api:local --file api/Dockerfile .
+	docker build --tag muninn-web:local --file web-ui/Dockerfile .
+
+
 ## ==== Local Development ==============================================================================================
 
-dev/up: web-ui/build dev/keycloak-setup  ## Build and start the local API, dependencies, and web client
-	@scripts/dev_up.py $(DEVSPACE_NS)
+DEVSPACE_NS ?= muninn-local
+DEV_WEB_PORT ?= 14173
+
+dev/preflight:
+	@scripts/dev_preflight.py $(DEVSPACE_NS) $(DEV_WEB_PORT)
+
+dev/up: dev/preflight web-ui/build dev/keycloak-setup  ## Build and start the local API, dependencies, and web client
+	@scripts/dev_up.py $(DEVSPACE_NS) $(DEV_WEB_PORT)
+
+dev/clean: export CONFIRM_MESSAGE=This deletes the entire $(DEVSPACE_NS) namespace and all deployed resources. Continue?
+dev/clean: _confirm  ## Destroy the local Muninn namespace and all deployed resources
+	@set -e
+	$(MAKE) dev/down
+	kubectl delete namespace "$(DEVSPACE_NS)" --ignore-not-found=true --wait=true
 
 
 dev/down:  ## Force the devspace containers to stop
@@ -32,7 +49,7 @@ dev/down:  ## Force the devspace containers to stop
 dev/secrets:
 	@scripts/dev_secrets.py $(DEVSPACE_NS)
 
-
+dev/keycloak-setup: export MUNINN_WEB_PORT = $(DEV_WEB_PORT)
 dev/keycloak-setup:
 	@scripts/keycloak_setup.py $(DEVSPACE_NS)
 
@@ -102,9 +119,10 @@ help:  ## Show help message
 
 .ONESHELL:
 SHELL:=/bin/bash
-.PHONY: default qa qa/full qa/api qa/web qa/mobile \
+.PHONY: default qa qa/full qa/api qa/web qa/mobile images/build \
 	sync sync/api sync/docs sync/web \
-	dev/up dev/down dev/secrets dev/keycloak-setup dev/logs \
+	dev/preflight dev/up dev/down dev/clean dev/secrets dev/keycloak-setup dev/logs \
+	infra mobile-ui \
 	clean help
 
 
@@ -124,7 +142,7 @@ ITALIC := \033[3m
 
 _confirm:  # Requires confirmation before proceeding (Do not use directly)
 	@if [[ -z "$(CONFIRM)" ]]; then \
-		echo -n "Are you sure? [y/N] " && read ans && [ $${ans:-N} = y ]; \
+		printf '%s [y/N] ' "$${CONFIRM_MESSAGE:-Are you sure?}" && read ans && [ $${ans:-N} = y ]; \
 	fi
 
 

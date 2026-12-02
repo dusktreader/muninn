@@ -1,7 +1,6 @@
 """AssemblyAI transcription and LLM Gateway provider."""
 
 import asyncio
-import hashlib
 import json
 import time
 from typing import Protocol
@@ -12,7 +11,6 @@ from pydantic import ValidationError
 from muninn.config import service_settings
 from muninn.exceptions import MuninnError
 from muninn.schemas import (
-    SummaryItem,
     SummaryResult,
     TranscriptResult,
     TranscriptSegment,
@@ -34,47 +32,6 @@ class ProcessingProvider(Protocol):
     ) -> SummaryResult: ...
 
     async def aclose(self) -> None: ...
-
-
-class FakeProcessingProvider:
-    """Return deterministic, non-sensitive results for isolated QA deployments."""
-
-    async def transcribe(self, audio: bytes, model: str) -> TranscriptResult:
-        """Create one deterministic English segment from the recording digest."""
-        digest = hashlib.sha256(audio).hexdigest()[:16]
-        return TranscriptResult(
-            segments=[
-                TranscriptSegment(
-                    evidence_id=f"evidence-{digest}",
-                    speaker="Speaker 1",
-                    start_seconds=0,
-                    end_seconds=1,
-                    text=f"Recording {digest}",
-                )
-            ],
-            provider="fake",
-            model=model,
-        )
-
-    async def summarize(
-        self, transcript: TranscriptResult, model: str, speaker_mapping: dict[str, str] | None = None
-    ) -> SummaryResult:
-        """Summarize only the first deterministic transcript segment."""
-        item = None
-        if transcript.segments:
-            segment = transcript.segments[0]
-            item = SummaryItem(text=segment.text, evidence_span_ids=[segment.evidence_id])
-        return SummaryResult(
-            overview=item,
-            key_topics=[],
-            decisions=[],
-            action_items=[],
-            provider="fake",
-            model=model,
-        )
-
-    async def aclose(self) -> None:
-        """Do nothing because the fake provider owns no external clients."""
 
 
 class AssemblyAIProvider:

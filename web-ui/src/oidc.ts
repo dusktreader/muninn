@@ -1,8 +1,9 @@
 import type { AuthSession, Capability } from "./api";
+import { webRuntimeConfig } from "./runtime-config";
 
-const issuer = import.meta.env.VITE_OIDC_ISSUER?.trim() ?? "";
-const clientId = import.meta.env.VITE_OIDC_CLIENT_ID?.trim() ?? "";
-const redirectUri = import.meta.env.VITE_OIDC_REDIRECT_URI?.trim()
+const issuer = webRuntimeConfig.oidcIssuer ?? "";
+const clientId = webRuntimeConfig.oidcClientId ?? "";
+const redirectUri = webRuntimeConfig.oidcRedirectUri
   || (typeof window === "undefined" ? "" : `${window.location.origin}/callback`);
 
 export function oidcConfigurationError(

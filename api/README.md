@@ -3,7 +3,6 @@
 The `api/` subproject contains Muninn's FastAPI service and its persistence, storage, queue, processing,
 and test code. It is an independently packaged Python project managed with `uv`.
 
-
 ## Source layout
 
 - `muninn/api/`: FastAPI application, health and conversation
@@ -24,23 +23,22 @@ and test code. It is an independently packaged Python project managed with `uv`.
 PostgreSQL stores metadata and object keys. MinIO stores conversation content. NATS carries processing jobs and
 completion events; the job manager and worker processes are exposed as `muninn-job-manager` and `muninn-worker`.
 
-
 ## Local configuration
 
 Use Python 3.15.0 and `uv`. PostgreSQL is required for the API. Configure
 these `MUNINN_` settings as needed for the local services:
 
 - `MUNINN_DATABASE_URL` for PostgreSQL.
-- `MUNINN_OBJECT_STORE_ENDPOINT`, `MUNINN_OBJECT_STORE_BUCKET`, and optional access and secret keys for MinIO.
+- `MUNINN_OBJECT_STORE_ENDPOINT` and `MUNINN_OBJECT_STORE_BUCKET`; production MinIO credentials mount as
+  `object_store_access_key` and `object_store_secret_key` files.
 - `MUNINN_NATS_URL` for NATS JetStream, used by the job manager and worker.
 - `MUNINN_OIDC_ISSUER_URL`, `MUNINN_OIDC_JWKS_URL`, and optionally `MUNINN_OIDC_AUDIENCE` for Keycloak authentication.
-- `MUNINN_ASSEMBLYAI_API_KEY`, `MUNINN_ASSEMBLYAI_TRANSCRIPTION_MODEL`, and
-  `MUNINN_ASSEMBLYAI_SUMMARY_MODEL` when running processing workers.
+- `MUNINN_ASSEMBLYAI_TRANSCRIPTION_MODEL` and `MUNINN_ASSEMBLYAI_SUMMARY_MODEL` when running processing workers.
+  The AssemblyAI key mounts as `/var/run/secrets/muninn/provider/assemblyai_api_key` in Kubernetes.
 - `MUNINN_ASSEMBLYAI_API_BASE_URL` and `MUNINN_ASSEMBLYAI_LLM_BASE_URL` when using non-default endpoints.
 
 The API authenticates bearer tokens against Keycloak and authorizes operations by capability. Mutation endpoints use
 caller-scoped idempotency keys and request fingerprints so safe retries can replay completed operations.
-
 
 ## Commands
 

@@ -3,7 +3,7 @@ kind: Job
 metadata:
   name: muninn-jetstream-provision
   annotations:
-    "helm.sh/hook": pre-upgrade,post-install
+    "helm.sh/hook": post-install,post-upgrade
     "helm.sh/hook-weight": "0"
     "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
 spec:
@@ -13,10 +13,16 @@ spec:
       labels: {app: muninn-jetstream-provision}
     spec:
       restartPolicy: Never
+      volumes:
+        - name: runtime-secrets
+          secret: {secretName: muninn-runtime}
       containers:
         - name: provision
           image: {{ .Values.api.image | quote }}
           command: ["python", "-m", "muninn.queue.provision"]
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
           envFrom:
             - configMapRef: {name: muninn-config}
-            - secretRef: {name: muninn-runtime}

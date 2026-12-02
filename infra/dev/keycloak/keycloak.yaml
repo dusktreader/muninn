@@ -50,7 +50,7 @@ spec:
             - name: KC_DB
               value: dev-file
             - name: KC_HOSTNAME
-              value: http://localhost:8180
+              value: http://localhost:18180
             - name: KC_HOSTNAME_STRICT
               value: "false"
             - name: KC_HTTP_ENABLED

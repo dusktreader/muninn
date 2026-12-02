@@ -1,0 +1,3 @@
+qaDeployment: true
+provider:
+  mode: assemblyai

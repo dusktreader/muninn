@@ -3,7 +3,7 @@ name: muninn
 vars:
   MUNINN_OIDC_ISSUER_URL:
     source: env
-    default: http://localhost:8180/realms/master
+    default: http://localhost:18180/realms/master
   MUNINN_OIDC_JWKS_URL:
     source: env
     default: http://muninn-keycloak.muninn-local.svc.cluster.local:8080/realms/master/protocol/openid-connect/certs
@@ -16,12 +16,25 @@ vars:
   MUNINN_PUBLIC_HOSTNAME:
     source: env
     default: muninn.localhost
+  VITE_OIDC_ISSUER:
+    source: env
+    default: http://localhost:18180/realms/master
+  VITE_OIDC_CLIENT_ID:
+    source: env
+    default: muninn-web
+  VITE_OIDC_REDIRECT_URI:
+    source: env
+    default: http://localhost:14173/callback
+  VITE_MUNINN_API_URL:
+    source: env
+    default: ""
 profiles:
   - name: local
     patches:
       - op: replace
         path: deployments.api.helm.values.provider.mode
         value: assemblyai
+
 deployments:
   keycloak:
     kubectl:
@@ -38,34 +51,48 @@ deployments:
         keycloak:
           issuerUrl: ${MUNINN_OIDC_ISSUER_URL}
           jwksUrl: ${MUNINN_OIDC_JWKS_URL}
-          audience: ${MUNINN_OIDC_AUDIENCE}
-          clientId: ${MUNINN_OIDC_CLIENT_ID}
+          audience: ""
+          audienceBase64: bXVuaW5uLWFwaQ==
+          clientId: ""
+          clientIdBase64: bXVuaW5uLXdlYg==
         provider:
-          mode: fake
+          mode: assemblyai
         global:
           publicHostname: ${MUNINN_PUBLIC_HOSTNAME}
+        api:
+          image: muninn-dev-api:latest
         webUi:
-          image: local-ui:latest
+          image: muninn-dev-web:latest
+          runtimeConfig:
+            oidcIssuer: ${VITE_OIDC_ISSUER}
+            oidcClientId: ""
+            oidcClientIdBase64: bXVuaW5uLXdlYg==
+            oidcRedirectUri: ""
+            apiUrl: ${VITE_MUNINN_API_URL}
+        jobManager:
+          image: muninn-dev-api:latest
+        workers:
+          image: muninn-dev-api:latest
         postgresql:
           authMethod: trust
 
 images:
-  muninn:
-    image: muninn:latest
+  muninn-dev-api:
+    image: muninn-dev-api:latest
     dockerfile: api/Dockerfile
     context: .
-  local-ui:
-    image: local-ui:latest
+  muninn-dev-web:
+    image: muninn-dev-web:latest
     dockerfile: web-ui/Dockerfile
-    context: web-ui
+    context: .
 dev:
   api:
     labelSelector:
       app: muninn-api
     ports:
-      - port: "5000:5000"
+      - port: "1500:5000"
   keycloak:
     labelSelector:
       app: muninn-keycloak
     ports:
-      - port: "8180:8080"
+      - port: "18180:8080"

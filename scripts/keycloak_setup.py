@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import secrets
 import subprocess
 from pathlib import Path
@@ -124,6 +125,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Configure the local Muninn Keycloak realm.")
     parser.add_argument("namespace")
     args = parser.parse_args()
+    web_origin = f"http://localhost:{os.environ.get('MUNINN_WEB_PORT', '14173')}"
 
     apply_manifest(["kubectl", "create", "namespace", args.namespace, "--dry-run=client", "-o", "yaml"])
     secret_exists = subprocess.run(
@@ -196,11 +198,11 @@ def main() -> int:
         "-s",
         'attributes."pkce.code.challenge.method"=S256',
         "-s",
-        'attributes."post.logout.redirect.uris"=http://localhost:4173',
+        f'attributes."post.logout.redirect.uris"={web_origin}',
         "-s",
-        'redirectUris=["http://localhost:4173/callback","http://localhost:4173/"]',
+        f'redirectUris=["{web_origin}/callback","{web_origin}/"]',
         "-s",
-        'webOrigins=["http://localhost:4173"]',
+        f'webOrigins=["{web_origin}"]',
     ]
     if not client_id:
         kcadm(args.namespace, pod, "create", "clients", "-r", "master", "-s", "clientId=muninn-web", *client_settings, capture_output=False)

@@ -22,6 +22,7 @@ STREAM_NAMES: dict[NatsSubject, str] = {
     NatsSubject.COMPLETIONS: "MUNINN_JOB_COMPLETIONS",
     NatsSubject.DEAD_LETTERS: "MUNINN_DEAD_LETTER",
 }
+LEGACY_STREAM_NAMES = {"MUNINN"}
 
 CONNECT_DEADLINE_SECONDS = 120.0
 CONNECT_RETRY_INTERVAL_SECONDS = 2.0
@@ -36,6 +37,13 @@ def stream_config(subject: NatsSubject) -> StreamConfig:
     )
 
 
+async def remove_legacy_streams(js: JetStreamContext) -> None:
+    for stream in await js.streams_info():
+        if stream.config.name in LEGACY_STREAM_NAMES:
+            logger.warning(f"Removing legacy stream {stream.config.name}")
+            await js.delete_stream(stream.config.name)
+
+
 async def ensure_stream(js: JetStreamContext, subject: NatsSubject) -> None:
     """Create the stream for a subject, or update it when it already exists."""
     config = stream_config(subject)
@@ -44,7 +52,10 @@ async def ensure_stream(js: JetStreamContext, subject: NatsSubject) -> None:
         await js.stream_info(config.name)
     except NotFoundError:
         logger.info(f"Creating stream {config.name} for {subject.value}")
-        await js.add_stream(config)
+        try:
+            await js.add_stream(config)
+        except Exception:
+            await js.stream_info(config.name)
         return
     logger.info(f"Updating stream {config.name} for {subject.value}")
     await js.update_stream(config)
@@ -56,13 +67,17 @@ async def ensure_object_store(js: JetStreamContext, bucket: str) -> None:
         await js.object_store(bucket)
     except (BucketNotFoundError, NotFoundError):
         logger.info(f"Creating object store bucket {bucket}")
-        await js.create_object_store(bucket=bucket)
+        try:
+            await js.create_object_store(bucket=bucket)
+        except Exception:
+            await js.object_store(bucket)
         return
     logger.info(f"Object store bucket {bucket} already exists")
 
 
 async def provision(js: JetStreamContext, bucket: str) -> None:
     """Ensure every stream and the Object Store bucket exist."""
+    await remove_legacy_streams(js)
     for subject in NatsSubject:
         await ensure_stream(js, subject)
     await ensure_object_store(js, bucket)

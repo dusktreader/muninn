@@ -1,5 +1,11 @@
 global:
-  publicHostname: muninn.example.test
+  publicHostname: ""
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tls: []
 environment: prod
 auth:
   mode: oidc
@@ -11,9 +17,6 @@ provider:
   apiKeySecretKey: api-key
   transcriptionModel: universal-3-5-pro
   summaryModel: gemma-4-31b
-  fake:
-    fixtureSet: ""
-    seed: ""
 qaDeployment: false
 postgresql:
   image: postgres:18
@@ -29,15 +32,24 @@ minio:
   accessKey: ""
   secretKey: ""
 keycloak:
-  issuerUrl: https://keycloak.example.test/realms/muninn
-  jwksUrl: https://keycloak.example.test/realms/muninn/protocol/openid-connect/certs
-  audience: muninn-api
-  clientId: muninn-web
+  issuerUrl: ""
+  jwksUrl: ""
+  audience: ""
+  audienceBase64: ""
+  clientId: ""
+  clientIdBase64: ""
 api:
-  image: muninn:latest
-jobManager:
-  image: muninn:latest
-workers:
-  image: muninn:latest
+  image: muninn-api-image:latest
 webUi:
-  image: muninn-web:latest
+  enabled: true
+  image: muninn-web-image:latest
+  runtimeConfig:
+    oidcIssuer: ""
+    oidcClientId: ""
+    oidcClientIdBase64: ""
+    oidcRedirectUri: ""
+    apiUrl: ""
+jobManager:
+  image: muninn-api-image:latest
+workers:
+  image: muninn-api-image:latest

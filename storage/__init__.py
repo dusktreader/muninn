@@ -1,1 +1,0 @@
-"""Private artifact-store boundary."""

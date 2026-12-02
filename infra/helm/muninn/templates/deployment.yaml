@@ -13,28 +13,40 @@ spec:
         checksum/config: {{ include (print $.Template.BasePath "/config.yaml") . | sha256sum }}
         checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
     spec:
+      volumes:
+        - name: runtime-secrets
+          secret: {secretName: muninn-runtime}
       initContainers:
         - name: object-store-bucket
           image: {{ .Values.api.image | quote }}
           command: ["python", "-c", "from muninn.storage.service import get_object_store; get_object_store().ensure_bucket()"]
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
           envFrom:
             - configMapRef: {name: muninn-config}
-            - secretRef: {name: muninn-runtime}
         - name: migrations
           image: {{ .Values.api.image | quote }}
           command: ["alembic", "upgrade", "head"]
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
           envFrom:
             - configMapRef: {name: muninn-config}
-            - secretRef: {name: muninn-runtime}
       containers:
         - name: api
           image: {{ .Values.api.image | quote }}
           ports: [{name: http, containerPort: 5000}]
           readinessProbe: {httpGet: {path: /readyz, port: http}}
           livenessProbe: {httpGet: {path: /healthz, port: http}}
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
           envFrom:
             - configMapRef: {name: muninn-config}
-            - secretRef: {name: muninn-runtime}
 ---
 apiVersion: v1
 kind: Service
@@ -54,12 +66,45 @@ spec:
   replicas: 1
   selector: {matchLabels: {app: muninn-{{ $name }}}}
   template:
-    metadata: {labels: {app: muninn-{{ $name }}}}
+    metadata:
+      labels: {app: muninn-{{ $name }}}
+      annotations:
+        checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") $ | sha256sum }}
     spec:
+      volumes:
+        - name: runtime-secrets
+          secret: {secretName: muninn-runtime}
+        {{- if and (eq $name "worker") (eq $.Values.provider.mode "assemblyai") }}
+        - name: provider-secret
+          secret:
+            secretName: {{ $.Values.provider.apiKeySecret | quote }}
+            items:
+              - key: {{ $.Values.provider.apiKeySecretKey | quote }}
+                path: assemblyai_api_key
+        {{- end }}
+      initContainers:
+        - name: jetstream-provision
+          image: {{ $.Values.api.image | quote }}
+          command: ["python", "-m", "muninn.queue.provision"]
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
+          envFrom:
+            - configMapRef: {name: muninn-config}
       containers:
         - name: {{ $name }}
           image: {{ if eq $name "job-manager" }}{{ $.Values.jobManager.image | quote }}{{ else }}{{ $.Values.workers.image | quote }}{{ end }}
           command: [{{ if eq $name "job-manager" }}"muninn-job-manager"{{ else }}"muninn-worker"{{ end }}]
+          volumeMounts:
+            - name: runtime-secrets
+              mountPath: /var/run/secrets/muninn/runtime
+              readOnly: true
+            {{- if and (eq $name "worker") (eq $.Values.provider.mode "assemblyai") }}
+            - name: provider-secret
+              mountPath: /var/run/secrets/muninn/provider
+              readOnly: true
+            {{- end }}
           env:
             - name: MUNINN_ENVIRONMENT
               value: {{ $.Values.environment | quote }}
@@ -69,23 +114,20 @@ spec:
               value: "nats://muninn-nats:4222"
             {{- if eq $.Values.auth.mode "oidc" }}
             - name: MUNINN_OIDC_ISSUER_URL
-              value: {{ required "keycloak.issuerUrl is required when auth.mode is oidc" $.Values.keycloak.issuerUrl | quote }}
+              value: {{ $.Values.keycloak.issuerUrl | quote }}
             - name: MUNINN_OIDC_JWKS_URL
-              value: {{ required "keycloak.jwksUrl is required when auth.mode is oidc" $.Values.keycloak.jwksUrl | quote }}
+              value: {{ $.Values.keycloak.jwksUrl | quote }}
             - name: MUNINN_OIDC_AUDIENCE
-              value: {{ required "keycloak.audience is required when auth.mode is oidc" $.Values.keycloak.audience | quote }}
+              value: {{ include "muninn.keycloakAudience" $ | quote }}
             - name: MUNINN_OIDC_CLIENT_ID
-              value: {{ required "keycloak.clientId is required when auth.mode is oidc" $.Values.keycloak.clientId | quote }}
-            {{- end }}
-            {{- if eq $name "job-manager" }}
+              value: {{ include "muninn.keycloakClientId" $ | quote }}
+             {{- end }}
+             {{- if eq $name "job-manager" }}
+
             - name: MUNINN_OBJECT_STORE_ENDPOINT
               value: "http://muninn-minio:9000"
             - name: MUNINN_OBJECT_STORE_BUCKET
               value: "muninn"
-            - name: MUNINN_OBJECT_STORE_ACCESS_KEY
-              valueFrom: {secretKeyRef: {name: muninn-runtime, key: MUNINN_OBJECT_STORE_ACCESS_KEY}}
-            - name: MUNINN_OBJECT_STORE_SECRET_KEY
-              valueFrom: {secretKeyRef: {name: muninn-runtime, key: MUNINN_OBJECT_STORE_SECRET_KEY}}
             {{- end }}
             - name: MUNINN_PROVIDER_MODE
               value: {{ $.Values.provider.mode | quote }}
@@ -97,10 +139,6 @@ spec:
               value: {{ $.Values.provider.transcriptionModel | quote }}
             - name: MUNINN_ASSEMBLYAI_SUMMARY_MODEL
               value: {{ $.Values.provider.summaryModel | quote }}
-            {{- if and (eq $name "worker") (eq $.Values.provider.mode "assemblyai") }}
-            - name: MUNINN_ASSEMBLYAI_API_KEY
-              valueFrom: {secretKeyRef: {name: {{ $.Values.provider.apiKeySecret | quote }}, key: {{ $.Values.provider.apiKeySecretKey | quote }}}}
-            {{- end }}
 {{- end }}
 ---
 apiVersion: apps/v1

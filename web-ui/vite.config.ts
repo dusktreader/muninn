@@ -1,6 +1,9 @@
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
+
+const appVersion = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf-8")).version as string;
 
 const apiProxy = {
   "/v1": {
@@ -14,6 +17,9 @@ const apiProxy = {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+  },
   resolve: {
     alias: mode === "test" ? [{
       find: "./auth-session",
@@ -21,9 +27,11 @@ export default defineConfig(({ mode }) => ({
     }] : [],
   },
   server: {
+    strictPort: true,
     proxy: apiProxy,
   },
   preview: {
+    strictPort: true,
     proxy: apiProxy,
   },
 }));

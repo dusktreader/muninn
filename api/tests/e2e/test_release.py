@@ -74,7 +74,16 @@ def test_authenticated_capture_processing_delete_and_no_resurrection() -> None:
         else:
             raise AssertionError("processing did not commit transcript and summary before the E2E timeout")
 
-        deleted = client.delete(f"/v1/conversations/{conversation_id}", headers={"X-Idempotency-Key": str(uuid4())})
+        transcript = client.get(f"/v1/conversations/{conversation_id}/transcript")
+        transcript.raise_for_status()
+        assert transcript.json()["segments"][0]["text"] == "This is a deterministic deployment end to end transcript."
+        summary = client.get(f"/v1/conversations/{conversation_id}/summary")
+        summary.raise_for_status()
+        assert summary.json()["overview"]["text"] == "The deployment E2E fake service processed the recording."
+
+        deleted = client.delete(
+            f"/v1/conversations/{conversation_id}", headers={"X-Idempotency-Key": str(uuid4())}
+        )
         deleted.raise_for_status()
         assert deleted.json()["code"] == "conversation_deleted"
 

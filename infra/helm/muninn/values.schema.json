@@ -5,7 +5,6 @@
   "properties": {
     "global": {
       "type": "object",
-      "required": ["publicHostname"],
       "properties": {
         "publicHostname": {
           "type": "string",
@@ -14,6 +13,36 @@
       }
     },
     "environment": {"enum": ["local", "dev", "qa", "staging", "prod"]},
+    "ingress": {
+      "type": "object",
+      "required": ["enabled", "className", "annotations", "host", "tls"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "className": {"type": "string"},
+        "annotations": {"type": "object"},
+        "host": {"type": "string"},
+        "tls": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "webUi": {
+      "type": "object",
+      "required": ["enabled", "image", "runtimeConfig"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "image": {"type": "string", "minLength": 1},
+        "runtimeConfig": {
+          "type": "object",
+          "required": ["oidcIssuer", "oidcClientId", "oidcRedirectUri", "apiUrl"],
+          "properties": {
+            "oidcIssuer": {"type": "string"},
+            "oidcClientId": {"type": "string"},
+            "oidcClientIdBase64": {"type": "string"},
+            "oidcRedirectUri": {"type": "string"},
+            "apiUrl": {"type": "string"}
+          }
+        }
+      }
+    },
     "auth": {
       "type": "object",
       "required": ["mode"],
@@ -57,14 +86,17 @@
         "issuerUrl": {"type": "string"},
         "jwksUrl": {"type": "string"},
         "audience": {"type": "string"},
-        "clientId": {"type": "string"}
+        "audienceBase64": {"type": "string"},
+        "clientId": {"type": "string"},
+        "clientIdBase64": {"type": "string"}
       }
     },
     "provider": {
       "type": "object",
       "required": ["mode", "apiBaseUrl", "llmBaseUrl", "apiKeySecret", "apiKeySecretKey", "transcriptionModel", "summaryModel"],
       "properties": {
-        "mode": {"enum": ["assemblyai", "fake"]},
+         "mode": {"const": "assemblyai"},
+
         "apiBaseUrl": {"type": "string", "pattern": "^https://"},
         "llmBaseUrl": {"type": "string", "pattern": "^https://"},
         "apiKeySecret": {"type": "string", "minLength": 1},
@@ -82,25 +114,6 @@
         "required": ["auth"]
       },
       "then": {"properties": {"environment": {"const": "local"}}}
-    },
-    {
-      "if": {
-        "properties": {"auth": {"properties": {"mode": {"const": "oidc"}}, "required": ["mode"]}},
-        "required": ["auth"]
-      },
-      "then": {
-        "properties": {
-          "global": {"properties": {"publicHostname": {"minLength": 1}}},
-          "keycloak": {
-            "properties": {
-              "issuerUrl": {"minLength": 1, "pattern": "^https?://"},
-              "jwksUrl": {"minLength": 1, "pattern": "^https?://"},
-              "audience": {"minLength": 1},
-              "clientId": {"minLength": 1}
-            }
-          }
-        }
-      }
     }
   ]
 }

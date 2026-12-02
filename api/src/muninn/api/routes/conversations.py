@@ -657,7 +657,7 @@ def stage_transcription_job(
     caller: Principal = Depends(principal),
     db: Session = Depends(db_session),
 ) -> ProcessingJobResponse:
-    """Stage one transcription job when no current job can produce the transcript."""
+    """Stage a transcription job unless an active attempt is already running."""
     require_capability("processing:admin", caller)
     fingerprint = request_fingerprint({"conversation_id": str(conversation_id), "kind": ProcessingKind.TRANSCRIPTION.value})
     response: ProcessingJobResponse
@@ -689,16 +689,7 @@ def stage_transcription_job(
             kind=ProcessingKind.TRANSCRIPTION,
             source_version=recording.source_version,
         ).order_by(Job.created_at.desc()).first()
-        current_transcript = db.query(ArtifactManifest).filter_by(
-            conversation_id=conversation_id,
-            kind=ArtifactKind.TRANSCRIPT,
-            source_version=recording.source_version,
-            is_current=True,
-        ).first()
-        if latest_job is not None and (
-            latest_job.state in {ProcessingState.QUEUED, ProcessingState.RUNNING}
-            or latest_job.state is ProcessingState.SUCCEEDED and current_transcript is not None
-        ):
+        if latest_job is not None and latest_job.state in {ProcessingState.QUEUED, ProcessingState.RUNNING}:
             response = ProcessingJobResponse.model_validate(latest_job)
             idempotency.capture(latest_job.id, response.model_dump(mode="json"))
         else:

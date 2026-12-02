@@ -1,3 +1,5 @@
+import { webRuntimeConfig } from "./runtime-config";
+
 export type Capability =
   | "context:read"
   | "metadata:write"
@@ -180,7 +182,7 @@ function mediaTypeExtension(mediaType: string): string {
 export class ApiClient {
   constructor(
     private readonly session: AuthSession,
-    private readonly baseUrl = import.meta.env.VITE_MUNINN_API_URL ?? "",
+    private readonly baseUrl = webRuntimeConfig.apiUrl ?? "",
   ) {}
 
   private async binaryRequest(url: string, signal?: AbortSignal): Promise<Blob> {

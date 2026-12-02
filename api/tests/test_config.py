@@ -5,6 +5,7 @@ from unittest.mock import Mock
 import pytest
 from pydantic import AnyHttpUrl
 
+import muninn.config as config
 from muninn.config import ServiceSettings
 from muninn.storage import ObjectStore
 
@@ -38,6 +39,38 @@ def test_oidc_mode_requires_issuer_and_jwks_urls(
 ) -> None:
     with pytest.raises(ValueError, match="OIDC authentication requires MUNINN_OIDC_"):
         ServiceSettings(oidc_issuer_url=issuer_url, oidc_jwks_url=jwks_url)
+
+
+@pytest.mark.unit
+def test_runtime_credentials_are_loaded_from_mounted_secret_files(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "object_store_access_key").write_text("access-key\n")
+    (tmp_path / "object_store_secret_key").write_text("secret-key\n")
+    (tmp_path / "artifact_grant_secret").write_text("grant-secret\n")
+
+    monkeypatch.setattr(config, "RUNTIME_SECRET_DIR", tmp_path)
+
+    settings = ServiceSettings(
+        oidc_issuer_url=AnyHttpUrl("https://issuer.example.com"),
+        oidc_jwks_url=AnyHttpUrl("https://issuer.example.com/.well-known/jwks.json"),
+    )
+
+    assert settings.object_store_access_key == "access-key"
+    assert settings.object_store_secret_key == "secret-key"
+    assert settings.artifact_grant_secret == "grant-secret"
+
+
+@pytest.mark.unit
+def test_assemblyai_key_is_loaded_from_a_mounted_secret_file(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    secret_path = tmp_path / "assemblyai_api_key"
+    secret_path.write_text("mounted-key\n")
+    monkeypatch.setattr(config, "PROVIDER_SECRET_PATH", secret_path)
+
+    settings = ServiceSettings(
+        oidc_issuer_url=AnyHttpUrl("https://issuer.example.com"),
+        oidc_jwks_url=AnyHttpUrl("https://issuer.example.com/.well-known/jwks.json"),
+    )
+
+    assert settings.assemblyai_api_key == "mounted-key"
 
 
 @pytest.mark.unit

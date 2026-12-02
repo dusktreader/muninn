@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## v0.2.0 - 2026-12-02
+
 ### Added
 
 - Add GitHub Actions workflows for QA, documentation deployment, and tagged
@@ -17,6 +19,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Add Python helpers for local development startup, shutdown, secrets, logs, and
   Keycloak setup.
 - Add user-facing documentation, quickstart guidance, and web branding assets.
+- Show the running web UI version beneath the Muninn rune wordmark.
+- Add separate light and dark color theme stylesheets so both modes share one
+  layout and differ only in color.
 
 ### Changed
 
@@ -28,6 +33,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Replace inline shell-based local development workflows with reusable Python
   helpers and improve component Makefile dispatch.
 - Extend the Helm deployment with the web UI service and runtime image settings.
+- Remove the blue and green accent colors from the web UI; all colors now come
+  from the theme stylesheets.
 
 ### Fixed
 

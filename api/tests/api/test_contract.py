@@ -129,7 +129,14 @@ def test_stage_transcription_is_idempotent_and_allows_reprocessing_failed_jobs(c
     sessions = app.dependency_overrides[db_session]()
     session = next(sessions)
     assert session.query(OutboxMessage).count() == 2
+    retried_job = session.get(Job, UUID(retried.json()["id"]))
+    retried_job.state = ProcessingState.SUCCEEDED
+    session.commit()
     sessions.close()
+
+    rerun = client.post(path, headers={"X-Idempotency-Key": str(uuid4())})
+    assert rerun.status_code == 202
+    assert rerun.json()["id"] not in {first.json()["id"], retried.json()["id"]}
 
 
 @pytest.mark.unit

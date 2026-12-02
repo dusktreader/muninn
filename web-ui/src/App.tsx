@@ -16,6 +16,12 @@ type DownloadArtifact = "recording" | "transcript" | "notes" | "summary";
 type ArtifactDownloadState = "idle" | "downloading" | "initiated" | "downloaded" | "failed";
 
 const supportedAudioAccept = ".aac,.m4a,.mp3,.mp4,.ogg,.wav,.webm,audio/aac,audio/mpeg,audio/mp4,audio/ogg,audio/wav,audio/x-wav,audio/webm";
+type Theme = "light" | "dark";
+const themeStorageKey = "muninn.theme";
+
+function initialTheme(): Theme {
+  return window.localStorage.getItem(themeStorageKey) === "light" ? "light" : "dark";
+}
 
 function saveBlob(blob: Blob, fileName: string): void {
   const url = URL.createObjectURL(blob);
@@ -356,7 +362,7 @@ function LiveWaveform({ analyser }: { analyser: AnalyserNode }) {
         if (index === 0) context.moveTo(x, y);
         else context.lineTo(x, y);
       });
-      context.strokeStyle = "#78b7df";
+      context.strokeStyle = getComputedStyle(element).getPropertyValue("--waveform-stroke").trim();
       context.lineWidth = 2;
       context.stroke();
       frame = requestAnimationFrame(draw);
@@ -1262,7 +1268,11 @@ function Review({
   const transcriptionJobPending = transcriptJob?.state === "queued" || transcriptJob?.state === "running";
   const transcriptionRetryAvailable = canResummarize
     && conversation.recording_available
-    && (transcriptJob?.state === "failed" || transcriptJob?.state === "cancelled" || Boolean(stagingError) || transcriptionRetryPending);
+    && (conversation.transcript_available
+      || transcriptJob?.state === "failed"
+      || transcriptJob?.state === "cancelled"
+      || Boolean(stagingError)
+      || transcriptionRetryPending);
   const recordingStatus = uploadStatus === "failed" ? "FAILED" : conversation.recording_available ? "UPLOADED" : "NOT UPLOADED";
   const transcriptionStatus = transcriptJob?.state === "running"
     || transcriptJob?.state === "queued"
@@ -1995,7 +2005,7 @@ function Review({
                     ? "Transcription queued"
                     : transcriptJob?.state === "running"
                       ? "Transcribing…"
-                      : "Retry transcription"}</button>}
+                       : conversation.transcript_available ? "Re-transcribe" : "Retry transcription"}</button>}
                 {canDownloadArtifacts && <div className="conversation-download-group">
                   <button
                     aria-controls={downloadMenuOpen ? "conversation-download-menu" : undefined}
@@ -2417,11 +2427,24 @@ function ConversationRoute({
 
 export function App({ session }: { session: AuthSession }) {
   const api = useMemo(() => new ApiClient(session), [session]);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem(themeStorageKey, theme);
+  }, [theme]);
+  useEffect(() => {
+    const closeProfileMenu = (event: PointerEvent) => {
+      if (profileMenu.current && event.target instanceof Node && !profileMenu.current.contains(event.target)) profileMenu.current.open = false;
+    };
+    document.addEventListener("pointerdown", closeProfileMenu);
+    return () => document.removeEventListener("pointerdown", closeProfileMenu);
+  }, []);
   const capture = useAudioCapture();
   const location = useLocation();
   const detailId = matchPath({ path: "/recordings/:conversationId", end: true }, location.pathname)?.params.conversationId;
   const navigate = useNavigate();
   const navigateRef = useRef(navigate);
+  const profileMenu = useRef<HTMLDetailsElement>(null);
   const uploadStartedFor = useRef<string | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [recordingConversation, setRecordingConversation] = useState<Conversation | null>(null);
@@ -2652,7 +2675,11 @@ export function App({ session }: { session: AuthSession }) {
     <div aria-hidden={appInert} className="app-content" inert={appInert}>
       <header className="app-header">
         <div className="app-title-bar">
-          <Link className="brand" to="/recordings"><span className="brand-mark" aria-hidden="true">m</span><span>muninn</span></Link>
+          <div className="brand-group">
+            <span className="brand-logo-frame"><img className="brand-logo" src="/muninn-logo.png" alt="Muninn" /></span>
+            <Link aria-label="Muninn" className="brand" to="/recordings"><span className="brand-word">ᛘᚢᚾᛁᚾ</span>
+              <span className="app-version">{`v${__APP_VERSION__}`}</span></Link>
+          </div>
           {showBreadcrumb && <nav aria-label="Breadcrumb" className="breadcrumb-nav">
             <ol>
               <li><Link to="/recordings">Recordings</Link></li>
@@ -2660,8 +2687,14 @@ export function App({ session }: { session: AuthSession }) {
             </ol>
           </nav>}
         </div>
-        <div className="identity"><span>Signed in as</span><strong>{session.displayName}</strong>{session.onLogout && <button className="sign-out" onClick={session.onLogout} type="button">Sign out</button>}</div>
-        <img className="app-logo" src="/muninn-logo.png" alt="Muninn logo" />
+        <details className="profile-menu" ref={profileMenu}>
+          <summary aria-label={`Open profile for ${session.displayName}`}><span className="profile-avatar">{initials(session.displayName)}</span></summary>
+          <div className="profile-panel">
+            <div className="profile-heading"><span>Signed in as</span><strong>{session.displayName}</strong></div>
+            <button aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} type="button">{theme === "dark" ? "Light mode" : "Dark mode"}</button>
+            {session.onLogout && <button className="profile-sign-out" onClick={session.onLogout} type="button">Sign out</button>}
+          </div>
+        </details>
       </header>
     <main className="app-main">
       <Routes>

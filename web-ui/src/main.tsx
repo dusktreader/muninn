@@ -5,6 +5,8 @@ import { BrowserRouter } from "react-router";
 import { App } from "./App";
 import { browserSession } from "./auth-session";
 import { clearAuthState, completeLogin, endLogin, getOidcConfigurationError, millisecondsUntilRefresh, OidcSession, refreshLogin, restoreLogin, saveSession, startLogin } from "./oidc";
+import "./themes/theme-light.css";
+import "./themes/theme-dark.css";
 import "./styles.css";
 
 function AuthenticationGate() {

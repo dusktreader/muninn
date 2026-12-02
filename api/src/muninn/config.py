@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
 from pydantic import AnyHttpUrl, AnyUrl, Field, model_validator
@@ -6,11 +7,34 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from muninn.constants import LogLevel, Environment
 
 
+RUNTIME_SECRET_DIR = Path("/var/run/secrets/muninn/runtime")
+PROVIDER_SECRET_PATH = Path("/var/run/secrets/muninn/provider/assemblyai_api_key")
+
+
+def _read_secret(path: Path) -> str | None:
+    try:
+        value = path.read_text().strip()
+    except FileNotFoundError:
+        return None
+    return value or None
+
+
+def _read_runtime_secret(name: str) -> str | None:
+    return _read_secret(RUNTIME_SECRET_DIR / name)
+
+
+def _read_provider_secret() -> str | None:
+    return _read_secret(PROVIDER_SECRET_PATH)
+
+
 class ServiceSettings(BaseSettings):
-    """Load service configuration from environment variables."""
+    """Load service configuration from environment variables and mounted secret files."""
 
     model_config = SettingsConfigDict(
-        env_prefix="MUNINN_", env_file=".env", extra="ignore", validate_default=True
+        env_prefix="MUNINN_",
+        env_file=".env",
+        extra="ignore",
+        validate_default=True,
     )
 
     environment: Annotated[
@@ -41,17 +65,17 @@ class ServiceSettings(BaseSettings):
     object_store_access_key: Annotated[
         str | None,
         Field(description="Access key for the object store."),
-    ] = None
+    ] = Field(default_factory=lambda: _read_runtime_secret("object_store_access_key"))
 
     object_store_secret_key: Annotated[
         str | None,
         Field(description="Secret key for the object store."),
-    ] = None
+    ] = Field(default_factory=lambda: _read_runtime_secret("object_store_secret_key"))
 
     artifact_grant_secret: Annotated[
         str | None,
         Field(description="Signing secret for short-lived artifact access grants."),
-    ] = None
+    ] = Field(default_factory=lambda: _read_runtime_secret("artifact_grant_secret"))
 
     oidc_issuer_url: Annotated[
         AnyHttpUrl | None,
@@ -74,7 +98,7 @@ class ServiceSettings(BaseSettings):
     ] = None
 
     provider_mode: Annotated[
-        Literal["assemblyai", "fake"],
+        Literal["assemblyai"],
         Field(description="Processing provider selected for worker jobs."),
     ] = "assemblyai"
 
@@ -91,7 +115,7 @@ class ServiceSettings(BaseSettings):
     assemblyai_api_key: Annotated[
         str | None,
         Field(description="API key used to access AssemblyAI."),
-    ] = None
+    ] = Field(default_factory=_read_provider_secret)
 
     assemblyai_transcription_model: Annotated[
         str,

@@ -6,8 +6,8 @@ data:
   MUNINN_ENVIRONMENT: "{{ .Values.environment }}"
   MUNINN_AUTH_MODE: "{{ .Values.auth.mode }}"
   MUNINN_PROVIDER_MODE: "{{ .Values.provider.mode }}"
-  MUNINN_ASSEMBLYAI_API_BASE_URL: "{{ .Values.provider.apiBaseUrl }}"
-  MUNINN_ASSEMBLYAI_LLM_BASE_URL: "{{ .Values.provider.llmBaseUrl }}"
+  MUNINN_ASSEMBLYAI_API_BASE_URL: {{ if .Values.qaDeployment }}"http://muninn-fake-provider:8080"{{ else }}"{{ .Values.provider.apiBaseUrl }}"{{ end }}
+  MUNINN_ASSEMBLYAI_LLM_BASE_URL: {{ if .Values.qaDeployment }}"http://muninn-fake-provider:8080/v1"{{ else }}"{{ .Values.provider.llmBaseUrl }}"{{ end }}
   MUNINN_ASSEMBLYAI_TRANSCRIPTION_MODEL: "{{ .Values.provider.transcriptionModel }}"
   MUNINN_ASSEMBLYAI_SUMMARY_MODEL: "{{ .Values.provider.summaryModel }}"
   MUNINN_DATABASE_URL: "postgresql+psycopg://muninn@muninn-postgresql:5432/muninn"
@@ -15,9 +15,9 @@ data:
   MUNINN_OBJECT_STORE_ENDPOINT: "http://muninn-minio:9000"
   MUNINN_OBJECT_STORE_BUCKET: "muninn"
 {{ if eq .Values.auth.mode "oidc" }}
-  MUNINN_PUBLIC_HOSTNAME: {{ required "global.publicHostname is required when auth.mode is oidc" .Values.global.publicHostname | quote }}
-  MUNINN_OIDC_ISSUER_URL: {{ required "keycloak.issuerUrl is required when auth.mode is oidc" .Values.keycloak.issuerUrl | quote }}
-  MUNINN_OIDC_JWKS_URL: {{ required "keycloak.jwksUrl is required when auth.mode is oidc" .Values.keycloak.jwksUrl | quote }}
-  MUNINN_OIDC_AUDIENCE: {{ required "keycloak.audience is required when auth.mode is oidc" .Values.keycloak.audience | quote }}
-  MUNINN_OIDC_CLIENT_ID: {{ required "keycloak.clientId is required when auth.mode is oidc" .Values.keycloak.clientId | quote }}
+  MUNINN_PUBLIC_HOSTNAME: {{ .Values.global.publicHostname | quote }}
+  MUNINN_OIDC_ISSUER_URL: {{ .Values.keycloak.issuerUrl | quote }}
+  MUNINN_OIDC_JWKS_URL: {{ .Values.keycloak.jwksUrl | quote }}
+  MUNINN_OIDC_AUDIENCE: {{ include "muninn.keycloakAudience" . | quote }}
+  MUNINN_OIDC_CLIENT_ID: {{ include "muninn.keycloakClientId" . | quote }}
 {{ end }}

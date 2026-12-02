@@ -47,8 +47,9 @@ jobs:
           docs:
             - 'docs/**'
           ci:
-            - '.github/workflows/main.yml'
+            - '.github/workflows/**'
             - 'Makefile'
+            - 'devspace.yaml'
 
   api:
     name: API (py${{ matrix.python-version }})
@@ -161,9 +162,21 @@ jobs:
       with:
         version: v3.16.4
 
-    - name: Lint and render charts
-      working-directory: infra
-      run: make qa/lint
+    - name: Install uv
+      uses: astral-sh/setup-uv@v5
+      with:
+        python-version: '3.15.0'
+        enable-cache: true
+        cache-dependency-glob: api/uv.lock
+
+    - name: Sync API test dependencies
+      working-directory: api
+      run: uv sync --locked --all-groups
+
+    - name: Lint, render, and test charts
+      run: |
+        make -C infra qa/lint
+        uv run --project api pytest api/tests/deploy/test_helm_config.py -m unit
 
   docs:
     name: Docs build

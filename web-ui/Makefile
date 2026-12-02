@@ -30,7 +30,7 @@ build: install  ## Build the project
 	corepack pnpm build
 
 serve:  ## Start the local Vite development server
-	VITE_MUNINN_API_URL=$${VITE_MUNINN_API_URL:-} corepack pnpm dev --host 0.0.0.0 --port 4173
+	VITE_MUNINN_API_URL=$${VITE_MUNINN_API_URL:-} corepack pnpm dev --host 0.0.0.0 --port 14173 --strictPort
 
 
 ## ==== Helpers ========================================================================================================
