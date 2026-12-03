@@ -47,7 +47,7 @@ function startNativeDownload(url: string): void {
 function messageFor(error: unknown): string {
   if (error instanceof OfflineError) return error.message;
   if (error instanceof ApiError && error.status === 409) return "This conversation changed elsewhere. Refresh before editing again.";
-  if (error instanceof ApiError && error.status === 401) return "Your session expired. Sign in again before retrying.";
+  if (error instanceof ApiError && error.status === 401) return "Unauthorized. Your account is not authorized to use this application.";
   if (error instanceof ApiError && error.status === 403) return "Your account does not have permission for this action.";
   return "Upload failed. The recording is still held in this tab and can be retried.";
 }
