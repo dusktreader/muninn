@@ -14,7 +14,16 @@ export interface AuthSession {
   displayName: string;
   capabilities: ReadonlySet<Capability>;
   onLogout?: () => void;
-  onSessionExpired?: () => void;
+  onSessionExpired?: (reason: "inactivity" | "rejected") => void;
+  // Exchanges the refresh token for a new access token. Resolves null when no
+  // refresh is possible, in which case the session must end.
+  refreshAccessToken?: () => Promise<string | null>;
+}
+
+export class SessionExpiredError extends Error {
+  constructor() {
+    super("You were automatically logged out due to inactivity.");
+  }
 }
 
 export interface Conversation {
@@ -185,12 +194,30 @@ export class ApiClient {
     private readonly baseUrl = webRuntimeConfig.apiUrl ?? "",
   ) {}
 
+  // Send a request with the current token. On 401, refresh once and retry.
+  // If the refresh fails, the session is over: report it and throw
+  // SessionExpiredError so callers can pause work instead of failing it.
+  private async send(url: string, init: RequestInit): Promise<Response> {
+    const attempt = async (token: string | undefined) => {
+      const headers = new Headers(init.headers);
+      if (token) headers.set("Authorization", `Bearer ${token}`);
+      return fetch(url, { ...init, headers });
+    };
+    let response = await attempt(this.session.accessToken);
+    if (response.status !== 401) return response;
+    const refreshed = this.session.refreshAccessToken ? await this.session.refreshAccessToken().catch(() => null) : null;
+    if (refreshed) {
+      this.session.accessToken = refreshed;
+      response = await attempt(refreshed);
+      if (response.status !== 401) return response;
+    }
+    this.session.onSessionExpired?.("inactivity");
+    throw new SessionExpiredError();
+  }
+
   private async binaryRequest(url: string, signal?: AbortSignal): Promise<Blob> {
-    const headers = new Headers();
-    if (this.session.accessToken) headers.set("Authorization", `Bearer ${this.session.accessToken}`);
-    const response = await fetch(url, { headers, signal });
+    const response = await this.send(url, { signal });
     if (!response.ok) {
-      if (response.status === 401) this.session.onSessionExpired?.();
       const body = (await response.json().catch(() => ({}))) as ErrorEnvelope;
       throw new ApiError(body.error?.message ?? "The recording could not be loaded.", response.status, body.error?.kind ?? "request_failed");
     }
@@ -199,11 +226,9 @@ export class ApiClient {
 
   private async request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const headers = new Headers(init.headers);
-    if (this.session.accessToken) headers.set("Authorization", `Bearer ${this.session.accessToken}`);
     if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
-    const response = await fetch(`${this.baseUrl}${path}`, { ...init, headers });
+    const response = await this.send(`${this.baseUrl}${path}`, { ...init, headers });
     if (!response.ok) {
-      if (response.status === 401) this.session.onSessionExpired?.();
       const body = (await response.json().catch(() => ({}))) as ErrorEnvelope;
       throw new ApiError(body.error?.message ?? "The server rejected the request.", response.status, body.error?.kind ?? "request_failed");
     }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 
@@ -8,6 +8,8 @@ import { clearAuthState, completeLogin, endLogin, getOidcConfigurationError, mil
 import "./themes/theme-light.css";
 import "./themes/theme-dark.css";
 import "./styles.css";
+
+export const INACTIVITY_LOGOUT_MESSAGE = "You were automatically logged out due to inactivity.";
 
 function AuthenticationGate() {
   const [testSession] = useState(browserSession);
@@ -62,42 +64,49 @@ function AuthenticationGate() {
     return () => { active = false; };
   }, [configurationError, testSession]);
 
+  // Latest session, readable from the API client without re-creating it on every refresh.
+  const sessionRef = useRef<OidcSession | null>(null);
+  sessionRef.current = oidcSession;
+  const refreshInFlight = useRef<Promise<OidcSession> | null>(null);
+
+  // Single-flight refresh shared by the timer and by API calls that receive a 401.
+  const refreshNow = useCallback((): Promise<OidcSession> => {
+    if (refreshInFlight.current) return refreshInFlight.current;
+    const current = sessionRef.current;
+    if (!current?.refreshToken) return Promise.reject(new Error("No refresh token"));
+    const pending = refreshLogin(current.refreshToken).then((session) => {
+      saveSession(session);
+      sessionRef.current = session;
+      setOidcSession(session);
+      return session;
+    }).finally(() => {
+      refreshInFlight.current = null;
+    });
+    refreshInFlight.current = pending;
+    return pending;
+  }, []);
+
   useEffect(() => {
     if (!oidcSession) return;
     const timeout = window.setTimeout(() => {
-      if (!oidcSession.refreshToken) {
-        clearAuthState();
-        setOidcSession(null);
-        setError("Your session expired. Sign in again.");
-        setStatus("signed-out");
-        return;
-      }
-      void refreshLogin(oidcSession.refreshToken).then((session) => {
-        saveSession(session);
-        setOidcSession(session);
-      }).catch(() => {
-        clearAuthState();
-        setOidcSession(null);
-        setError("Your session expired. Sign in again.");
-        setStatus("signed-out");
-      });
+      refreshNow().catch(() => expireSession());
     }, millisecondsUntilRefresh(oidcSession.expiresAt, Date.now(), oidcSession.refreshToken ? 30_000 : 0));
     return () => window.clearTimeout(timeout);
-  }, [oidcSession]);
+  }, [oidcSession, refreshNow]);
 
   function expireSession() {
+    // Keep local recordings: they live in IndexedDB and resume after sign-in.
     setOidcSession(null);
     setStatus("signed-out");
-    setError("Your session expired. Sign in again.");
+    setError(INACTIVITY_LOGOUT_MESSAGE);
     clearAuthState();
   }
 
-  function signOut(idToken?: string) {
+  function signOut() {
     setOidcSession(null);
     setStatus("signed-out");
     setError("");
-    clearAuthState();
-    void endLogin(idToken).catch(() => clearAuthState());
+    endLogin();
   }
 
   if (status === "loading") {
@@ -107,8 +116,9 @@ function AuthenticationGate() {
   if (oidcSession) {
     const session = {
       ...oidcSession.session,
-      onLogout: () => signOut(oidcSession.idToken),
+      onLogout: () => signOut(),
       onSessionExpired: () => expireSession(),
+      refreshAccessToken: () => refreshNow().then((next) => next.session.accessToken ?? null),
     };
     return <App session={session} />;
   }

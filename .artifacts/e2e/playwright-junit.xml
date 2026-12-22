@@ -1,0 +1,1686 @@
+<testsuites id="" name="" tests="58" failures="58" skipped="0" errors="0" time="76.01755499999999">
+<testsuite name="capture/offline.spec.ts" timestamp="2026-12-10T14:54:45.000Z" hostname="chromium" tests="58" failures="58" skipped="0" time="0.905" errors="0">
+<testcase name="reload does not show the sign-in modal for a valid test session" classname="capture/offline.spec.ts" time="0.024">
+<failure message="offline.spec.ts:69:1 reload does not show the sign-in modal for a valid test session" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:69:1 › reload does not show the sign-in modal for a valid test session 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-reload-doe-3efb3-al-for-a-valid-test-session-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-reload-doe-3efb3-al-for-a-valid-test-session-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-reload-doe-3efb3-al-for-a-valid-test-session-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="sign-out is available on the sign-in screen and clears local authentication state" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:81:1 sign-out is available on the sign-in screen and clears local authentication state" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:81:1 › sign-out is available on the sign-in screen and clears local authentication state 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-sign-out-i-b9137--local-authentication-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-sign-out-i-b9137--local-authentication-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-sign-out-i-b9137--local-authentication-state-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="sign-out remains available after a sign-in error" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:97:1 sign-out remains available after a sign-in error" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:97:1 › sign-out remains available after a sign-in error ─────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-sign-out-r-27a2d-lable-after-a-sign-in-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-sign-out-r-27a2d-lable-after-a-sign-in-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-sign-out-r-27a2d-lable-after-a-sign-in-error-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="capture uses the microphone without creating persistent browser storage" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:264:1 capture uses the microphone without creating persistent browser storage" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:264:1 › capture uses the microphone without creating persistent browser storage 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-capture-us-14a6f--persistent-browser-storage-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-capture-us-14a6f--persistent-browser-storage-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-capture-us-14a6f--persistent-browser-storage-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="recording details show playback while automatic upload is in progress" classname="capture/offline.spec.ts" time="0.014">
+<failure message="offline.spec.ts:336:1 recording details show playback while automatic upload is in progress" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:336:1 › recording details show playback while automatic upload is in progress 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-recording--c2541-matic-upload-is-in-progress-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-recording--c2541-matic-upload-is-in-progress-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-recording--c2541-matic-upload-is-in-progress-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="paused capture playback preserves position when upload completes" classname="capture/offline.spec.ts" time="0.014">
+<failure message="offline.spec.ts:435:1 paused capture playback preserves position when upload completes" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:435:1 › paused capture playback preserves position when upload completes 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-paused-cap-85820-ition-when-upload-completes-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-paused-cap-85820-ition-when-upload-completes-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-paused-cap-85820-ition-when-upload-completes-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="uploaded recording streams through playback and timeline seeking" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:489:1 uploaded recording streams through playback and timeline seeking" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:489:1 › uploaded recording streams through playback and timeline seeking 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-uploaded-r-267d5-ayback-and-timeline-seeking-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-uploaded-r-267d5-ayback-and-timeline-seeking-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-uploaded-r-267d5-ayback-and-timeline-seeking-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="failed initial playback grant can be retried" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:548:1 failed initial playback grant can be retried" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:548:1 › failed initial playback grant can be retried ────────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-failed-initial-playback-grant-can-be-retried-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-failed-initial-playback-grant-can-be-retried-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-failed-initial-playback-grant-can-be-retried-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="switching conversations resets playback state" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:601:1 switching conversations resets playback state" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:601:1 › switching conversations resets playback state ───────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-switching--85fc5-tions-resets-playback-state-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-switching--85fc5-tions-resets-playback-state-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-switching--85fc5-tions-resets-playback-state-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="expired playback grants refresh during playback and preserve the latest seek" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:632:1 expired playback grants refresh during playback and preserve the latest seek" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:632:1 › expired playback grants refresh during playback and preserve the latest seek 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-expired-pl-3049d-nd-preserve-the-latest-seek-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-expired-pl-3049d-nd-preserve-the-latest-seek-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-expired-pl-3049d-nd-preserve-the-latest-seek-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="failed grant refresh can be retried" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:709:1 failed grant refresh can be retried" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:709:1 › failed grant refresh can be retried ─────────────────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-failed-grant-refresh-can-be-retried-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-failed-grant-refresh-can-be-retried-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-failed-grant-refresh-can-be-retried-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="a failed automatic upload can be retried" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:749:1 a failed automatic upload can be retried" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:749:1 › a failed automatic upload can be retried ────────────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-a-failed-automatic-upload-can-be-retried-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-a-failed-automatic-upload-can-be-retried-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-a-failed-automatic-upload-can-be-retried-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="details edit metadata in a dialog and add notes at the playhead" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:806:1 details edit metadata in a dialog and add notes at the playhead" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:806:1 › details edit metadata in a dialog and add notes at the playhead 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-details-ed-69ef9-d-add-notes-at-the-playhead-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-details-ed-69ef9-d-add-notes-at-the-playhead-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-details-ed-69ef9-d-add-notes-at-the-playhead-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="adding notes preserves playback state and save failures keep their draft until cancel" classname="capture/offline.spec.ts" time="0.032">
+<failure message="offline.spec.ts:1020:1 adding notes preserves playback state and save failures keep their draft until cancel" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1020:1 › adding notes preserves playback state and save failures keep their draft until cancel 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-adding-not-49916-ep-their-draft-until-cancel-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-adding-not-49916-ep-their-draft-until-cancel-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-adding-not-49916-ep-their-draft-until-cancel-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="canceling a pointer scrub restores the timeline and note timestamp" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:1132:1 canceling a pointer scrub restores the timeline and note timestamp" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1132:1 › canceling a pointer scrub restores the timeline and note timestamp 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-canceling--240bf-timeline-and-note-timestamp-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-canceling--240bf-timeline-and-note-timestamp-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-canceling--240bf-timeline-and-note-timestamp-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="scrubbing is locked to the submitted timestamp while a note save is pending" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:1163:1 scrubbing is locked to the submitted timestamp while a note save is pending" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1163:1 › scrubbing is locked to the submitted timestamp while a note save is pending 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-scrubbing--a2872-hile-a-note-save-is-pending-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-scrubbing--a2872-hile-a-note-save-is-pending-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-scrubbing--a2872-hile-a-note-save-is-pending-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="timeline note marker tooltips appear on hover and keyboard focus with text capped at 128 characters" classname="capture/offline.spec.ts" time="0.025">
+<failure message="offline.spec.ts:1185:1 timeline note marker tooltips appear on hover and keyboard focus with text capped at 128 characters" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1185:1 › timeline note marker tooltips appear on hover and keyboard focus with text capped at 128 characters 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-timeline-n-02786-xt-capped-at-128-characters-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-timeline-n-02786-xt-capped-at-128-characters-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-timeline-n-02786-xt-capped-at-128-characters-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="imports an audio file into a recording with its original filename" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:1256:1 imports an audio file into a recording with its original filename" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1256:1 › imports an audio file into a recording with its original filename 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-imports-an-c594c--with-its-original-filename-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-imports-an-c594c--with-its-original-filename-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-imports-an-c594c--with-its-original-filename-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="one transient API failure does not show the global maintenance screen" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:1298:1 one transient API failure does not show the global maintenance screen" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1298:1 › one transient API failure does not show the global maintenance screen 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-one-transi-b1ff9-e-global-maintenance-screen-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-one-transi-b1ff9-e-global-maintenance-screen-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-one-transi-b1ff9-e-global-maintenance-screen-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="reloading a conversation with a responsive API does not show Connecting to Muninn" classname="capture/offline.spec.ts" time="0.028">
+<failure message="offline.spec.ts:1317:1 reloading a conversation with a responsive API does not show Connecting to Muninn" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1317:1 › reloading a conversation with a responsive API does not show Connecting to Muninn 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-reloading--76d02-t-show-Connecting-to-Muninn-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-reloading--76d02-t-show-Connecting-to-Muninn-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-reloading--76d02-t-show-Connecting-to-Muninn-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="maintenance page automatically clears when the API recovers" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:1334:1 maintenance page automatically clears when the API recovers" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1334:1 › maintenance page automatically clears when the API recovers 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-maintenanc-4352c-lears-when-the-API-recovers-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-maintenanc-4352c-lears-when-the-API-recovers-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-maintenanc-4352c-lears-when-the-API-recovers-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="maintenance preserves an in-progress note draft until the API recovers" classname="capture/offline.spec.ts" time="0.008">
+<failure message="offline.spec.ts:1351:1 maintenance preserves an in-progress note draft until the API recovers" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1351:1 › maintenance preserves an in-progress note draft until the API recovers 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-maintenanc-b4636-raft-until-the-API-recovers-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-maintenanc-b4636-raft-until-the-API-recovers-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-maintenanc-b4636-raft-until-the-API-recovers-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="recordings search and filters update live and sort in either direction" classname="capture/offline.spec.ts" time="0.031">
+<failure message="offline.spec.ts:1391:1 recordings search and filters update live and sort in either direction" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1391:1 › recordings search and filters update live and sort in either direction 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-recordings-95ff8-nd-sort-in-either-direction-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-recordings-95ff8-nd-sort-in-either-direction-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-recordings-95ff8-nd-sort-in-either-direction-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation review displays the diarized transcript" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:1449:1 conversation review displays the diarized transcript" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1449:1 › conversation review displays the diarized transcript 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-b736a-ays-the-diarized-transcript-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-b736a-ays-the-diarized-transcript-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-b736a-ays-the-diarized-transcript-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation review shows RUNNING with indeterminate transcription progress" classname="capture/offline.spec.ts" time="0.008">
+<failure message="offline.spec.ts:1522:1 conversation review shows RUNNING with indeterminate transcription progress" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1522:1 › conversation review shows RUNNING with indeterminate transcription progress 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-4ae92-nate-transcription-progress-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-4ae92-nate-transcription-progress-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-4ae92-nate-transcription-progress-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation review stages a transcription job when none exists" classname="capture/offline.spec.ts" time="0.035">
+<failure message="offline.spec.ts:1540:1 conversation review stages a transcription job when none exists" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1540:1 › conversation review stages a transcription job when none exists 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-def66-iption-job-when-none-exists-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-def66-iption-job-when-none-exists-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-def66-iption-job-when-none-exists-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcription and summary pages show one accessible progress status for queued and running jobs" classname="capture/offline.spec.ts" time="0.011">
+<failure message="offline.spec.ts:1564:1 transcription and summary pages show one accessible progress status for queued and running jobs" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1564:1 › transcription and summary pages show one accessible progress status for queued and running jobs 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-23154-for-queued-and-running-jobs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-23154-for-queued-and-running-jobs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-23154-for-queued-and-running-jobs-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="latest failed or cancelled summarization is reported while the previous summary remains available" classname="capture/offline.spec.ts" time="0.01">
+<failure message="offline.spec.ts:1632:1 latest failed or cancelled summarization is reported while the previous summary remains available" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1632:1 › latest failed or cancelled summarization is reported while the previous summary remains available 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-latest-fai-a60ce-s-summary-remains-available-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-latest-fai-a60ce-s-summary-remains-available-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-latest-fai-a60ce-s-summary-remains-available-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker mapping loads without rename access in the conversation heading and fits mobile" classname="capture/offline.spec.ts" time="0.028">
+<failure message="offline.spec.ts:1676:1 speaker mapping loads without rename access in the conversation heading and fits mobile" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1676:1 › speaker mapping loads without rename access in the conversation heading and fits mobile 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-ma-db3ad-ion-heading-and-fits-mobile-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-ma-db3ad-ion-heading-and-fits-mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-ma-db3ad-ion-heading-and-fits-mobile-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker rename restores keyboard focus after save, cancel, and Escape" classname="capture/offline.spec.ts" time="0.022">
+<failure message="offline.spec.ts:1753:1 speaker rename restores keyboard focus after save, cancel, and Escape" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1753:1 › speaker rename restores keyboard focus after save, cancel, and Escape 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-7aa05-fter-save-cancel-and-Escape-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-7aa05-fter-save-cancel-and-Escape-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-re-7aa05-fter-save-cancel-and-Escape-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation tabs support arrow, Home, and End navigation to the speaker editor" classname="capture/offline.spec.ts" time="0.017">
+<failure message="offline.spec.ts:1800:1 conversation tabs support arrow, Home, and End navigation to the speaker editor" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1800:1 › conversation tabs support arrow, Home, and End navigation to the speaker editor 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-00e13-ation-to-the-speaker-editor-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-00e13-ation-to-the-speaker-editor-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-00e13-ation-to-the-speaker-editor-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="selecting another conversation through navigation resets the active tab to Summary" classname="capture/offline.spec.ts" time="0.008">
+<failure message="offline.spec.ts:1854:1 selecting another conversation through navigation resets the active tab to Summary" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1854:1 › selecting another conversation through navigation resets the active tab to Summary 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-selecting--23d3c-s-the-active-tab-to-Summary-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-selecting--23d3c-s-the-active-tab-to-Summary-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-selecting--23d3c-s-the-active-tab-to-Summary-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker rename updates the transcript and conversation heading, then refreshes the summary" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:1878:1 speaker rename updates the transcript and conversation heading, then refreshes the summary" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1878:1 › speaker rename updates the transcript and conversation heading, then refreshes the summary 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-78922--then-refreshes-the-summary-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-78922--then-refreshes-the-summary-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-re-78922--then-refreshes-the-summary-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker rename handles revision conflicts and API failures without losing the draft" classname="capture/offline.spec.ts" time="0.015">
+<failure message="offline.spec.ts:1961:1 speaker rename handles revision conflicts and API failures without losing the draft" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:1961:1 › speaker rename handles revision conflicts and API failures without losing the draft 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-d0822-es-without-losing-the-draft-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-re-d0822-es-without-losing-the-draft-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-re-d0822-es-without-losing-the-draft-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker edits become disabled when transcription starts" classname="capture/offline.spec.ts" time="0.015">
+<failure message="offline.spec.ts:2031:1 speaker edits become disabled when transcription starts" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2031:1 › speaker edits become disabled when transcription starts 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-ed-5b34a-d-when-transcription-starts-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-ed-5b34a-d-when-transcription-starts-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-ed-5b34a-d-when-transcription-starts-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="speaker mapping responses from a previous conversation do not replace the current heading" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:2067:1 speaker mapping responses from a previous conversation do not replace the current heading" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2067:1 › speaker mapping responses from a previous conversation do not replace the current heading 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-speaker-ma-bfbae-replace-the-current-heading-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-speaker-ma-bfbae-replace-the-current-heading-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-speaker-ma-bfbae-replace-the-current-heading-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcription retry is available from every tab, preserves the current transcript, and refreshes it on success" classname="capture/offline.spec.ts" time="0.017">
+<failure message="offline.spec.ts:2100:1 transcription retry is available from every tab, preserves the current transcript, and refreshes it on success" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2100:1 › transcription retry is available from every tab, preserves the current transcript, and refreshes it on success 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-e338c-and-refreshes-it-on-success-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-e338c-and-refreshes-it-on-success-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-e338c-and-refreshes-it-on-success-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcription retry requires permission and a recording, and offers cancelled jobs with status feedback" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:2181:1 transcription retry requires permission and a recording, and offers cancelled jobs with status feedback" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2181:1 › transcription retry requires permission and a recording, and offers cancelled jobs with status feedback 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-cacdb-d-jobs-with-status-feedback-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-cacdb-d-jobs-with-status-feedback-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-cacdb-d-jobs-with-status-feedback-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcription staging failures stay visible on every tab and allow another retry" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:2230:1 transcription staging failures stay visible on every tab and allow another retry" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2230:1 › transcription staging failures stay visible on every tab and allow another retry 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-6b34b-tab-and-allow-another-retry-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-6b34b-tab-and-allow-another-retry-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-6b34b-tab-and-allow-another-retry-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="re-summarize queues once, preserves the current summary, and refreshes it when processing completes" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:2260:1 re-summarize queues once, preserves the current summary, and refreshes it when processing completes" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2260:1 › re-summarize queues once, preserves the current summary, and refreshes it when processing completes 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-re-summari-1cd6e-t-when-processing-completes-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-re-summari-1cd6e-t-when-processing-completes-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-re-summari-1cd6e-t-when-processing-completes-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="a delayed initial summary response cannot replace the completed summary" classname="capture/offline.spec.ts" time="0.008">
+<failure message="offline.spec.ts:2333:1 a delayed initial summary response cannot replace the completed summary" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2333:1 › a delayed initial summary response cannot replace the completed summary 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-a-delayed--e3454-place-the-completed-summary-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-a-delayed--e3454-place-the-completed-summary-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-a-delayed--e3454-place-the-completed-summary-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="re-summarize requires processing capability and a current transcript" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:2393:1 re-summarize requires processing capability and a current transcript" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2393:1 › re-summarize requires processing capability and a current transcript 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-re-summari-4ae8b-ty-and-a-current-transcript-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-re-summari-4ae8b-ty-and-a-current-transcript-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-re-summari-4ae8b-ty-and-a-current-transcript-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="re-summarize displays the API failure and allows a retry" classname="capture/offline.spec.ts" time="0.017">
+<failure message="offline.spec.ts:2421:1 re-summarize displays the API failure and allows a retry" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2421:1 › re-summarize displays the API failure and allows a retry 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-re-summari-ce431--failure-and-allows-a-retry-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-re-summari-ce431--failure-and-allows-a-retry-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-re-summari-ce431--failure-and-allows-a-retry-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="a delayed jobs poll cannot overwrite a newer re-summarize result" classname="capture/offline.spec.ts" time="0.021">
+<failure message="offline.spec.ts:2458:1 a delayed jobs poll cannot overwrite a newer re-summarize result" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2458:1 › a delayed jobs poll cannot overwrite a newer re-summarize result 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-a-delayed--47891-a-newer-re-summarize-result-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-a-delayed--47891-a-newer-re-summarize-result-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-a-delayed--47891-a-newer-re-summarize-result-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation review shows unavailable instead of CHECKING when the jobs API is missing" classname="capture/offline.spec.ts" time="0.019">
+<failure message="offline.spec.ts:2508:1 conversation review shows unavailable instead of CHECKING when the jobs API is missing" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2508:1 › conversation review shows unavailable instead of CHECKING when the jobs API is missing 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-22523-hen-the-jobs-API-is-missing-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-22523-hen-the-jobs-API-is-missing-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-22523-hen-the-jobs-API-is-missing-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="global breadcrumbs update with metadata and remain usable on narrow screens" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:2534:1 global breadcrumbs update with metadata and remain usable on narrow screens" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2534:1 › global breadcrumbs update with metadata and remain usable on narrow screens 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-global-bre-50be1-in-usable-on-narrow-screens-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-global-bre-50be1-in-usable-on-narrow-screens-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-global-bre-50be1-in-usable-on-narrow-screens-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="direct detail navigation shows loading and failure breadcrumbs" classname="capture/offline.spec.ts" time="0.015">
+<failure message="offline.spec.ts:2615:1 direct detail navigation shows loading and failure breadcrumbs" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2615:1 › direct detail navigation shows loading and failure breadcrumbs 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-direct-det-25913-ing-and-failure-breadcrumbs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-direct-det-25913-ing-and-failure-breadcrumbs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-direct-det-25913-ing-and-failure-breadcrumbs-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation review remains page-scrollable on short landscape screens" classname="capture/offline.spec.ts" time="0.02">
+<failure message="offline.spec.ts:2668:1 conversation review remains page-scrollable on short landscape screens" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2668:1 › conversation review remains page-scrollable on short landscape screens 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-7133f--on-short-landscape-screens-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-7133f--on-short-landscape-screens-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-7133f--on-short-landscape-screens-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation action menu honors independent capabilities and derivative availability" classname="capture/offline.spec.ts" time="0.017">
+<failure message="offline.spec.ts:2712:1 conversation action menu honors independent capabilities and derivative availability" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2712:1 › conversation action menu honors independent capabilities and derivative availability 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-d91d8-and-derivative-availability-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-d91d8-and-derivative-availability-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-d91d8-and-derivative-availability-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="gear menu downloads the recording and complete JSON artifacts as named UTF-8 files" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:2773:1 gear menu downloads the recording and complete JSON artifacts as named UTF-8 files" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2773:1 › gear menu downloads the recording and complete JSON artifacts as named UTF-8 files 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-gear-menu--02dda-ifacts-as-named-UTF-8-files-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-gear-menu--02dda-ifacts-as-named-UTF-8-files-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-gear-menu--02dda-ifacts-as-named-UTF-8-files-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="gear downloads report failures without hiding the menu or changing playback" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:2876:1 gear downloads report failures without hiding the menu or changing playback" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2876:1 › gear downloads report failures without hiding the menu or changing playback 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-gear-downl-cd8da-e-menu-or-changing-playback-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-gear-downl-cd8da-e-menu-or-changing-playback-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-gear-downl-cd8da-e-menu-or-changing-playback-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="delete confirmation can be canceled and deletion errors remain visible outside Status" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:2925:1 delete confirmation can be canceled and deletion errors remain visible outside Status" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2925:1 › delete confirmation can be canceled and deletion errors remain visible outside Status 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-delete-con-3b333-main-visible-outside-Status-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-delete-con-3b333-main-visible-outside-Status-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-delete-con-3b333-main-visible-outside-Status-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="conversation deletion sends the required idempotency key" classname="capture/offline.spec.ts" time="0.017">
+<failure message="offline.spec.ts:2960:1 conversation deletion sends the required idempotency key" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:2960:1 › conversation deletion sends the required idempotency key 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-conversati-bbcf6-he-required-idempotency-key-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-conversati-bbcf6-he-required-idempotency-key-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-conversati-bbcf6-he-required-idempotency-key-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="microphone denial is visible" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:3001:1 microphone denial is visible" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:3001:1 › microphone denial is visible ───────────────────────
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-microphone-denial-is-visible-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-microphone-denial-is-visible-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-microphone-denial-is-visible-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcript rows seek and start or resume playback without rename side effects" classname="capture/offline.spec.ts" time="0.016">
+<failure message="offline.spec.ts:3013:1 transcript rows seek and start or resume playback without rename side effects" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:3013:1 › transcript rows seek and start or resume playback without rename side effects 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-5797b-without-rename-side-effects-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-5797b-without-rename-side-effects-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-5797b-without-rename-side-effects-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcript row requests wait for audio metadata before seeking and playing" classname="capture/offline.spec.ts" time="0.013">
+<failure message="offline.spec.ts:3091:1 transcript row requests wait for audio metadata before seeking and playing" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:3091:1 › transcript row requests wait for audio metadata before seeking and playing 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-f9d8d--before-seeking-and-playing-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-f9d8d--before-seeking-and-playing-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-f9d8d--before-seeking-and-playing-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcript speaker and text columns stay aligned with long names on desktop and mobile" classname="capture/offline.spec.ts" time="0.012">
+<failure message="offline.spec.ts:3126:1 transcript speaker and text columns stay aligned with long names on desktop and mobile" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:3126:1 › transcript speaker and text columns stay aligned with long names on desktop and mobile 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-41528-names-on-desktop-and-mobile-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-41528-names-on-desktop-and-mobile-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-41528-names-on-desktop-and-mobile-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="transcript rows do not request playback when audio is unavailable" classname="capture/offline.spec.ts" time="0.015">
+<failure message="offline.spec.ts:3173:1 transcript rows do not request playback when audio is unavailable" type="FAILURE">
+<![CDATA[  [chromium] › capture/offline.spec.ts:3173:1 › transcript rows do not request playback when audio is unavailable 
+
+    Error: browserType.launch: Executable doesn't exist at /home/dusktreader/.local/state/personal/xdg-cache/ms-playwright/chromium_headless_shell-1155/chrome-linux/headless_shell
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright Test or Playwright was just installed or updated. ║
+    ║ Please run the following command to download new browsers:              ║
+    ║                                                                         ║
+    ║     npx playwright install                                              ║
+    ║                                                                         ║
+    ║ <3 Playwright Team                                                      ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../.artifacts/e2e/playwright-results/capture-offline-transcript-135ed-k-when-audio-is-unavailable-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../.artifacts/e2e/playwright-results/capture-offline-transcript-135ed-k-when-audio-is-unavailable-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|playwright-results/capture-offline-transcript-135ed-k-when-audio-is-unavailable-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

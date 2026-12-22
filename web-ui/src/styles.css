@@ -27,7 +27,7 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .brand:hover:not(:disabled) { background: transparent; color: var(--c-6f5748); text-decoration: none; }
 .brand-word { font-family: "Noto Sans Runic", serif; font-size: 2.15rem; letter-spacing: .08em; }
 .app-version { color: var(--muted); display: block; font-size: .6rem; letter-spacing: .08em; line-height: 1.2; margin-top: .2rem; overflow: visible; text-align: left; white-space: nowrap; }
-.brand-logo-frame { align-items: center; background: var(--c-e4ded7); border: 1px solid var(--c-c9c0b7); border-radius: .9rem; box-shadow: 0 3px 12px var(--c-40394324); display: inline-flex; height: 3.45rem; justify-content: center; width: 3.45rem; }
+.brand-logo-frame { align-items: center; background: #f4f1ee; border: 1px solid #c9c0b7; border-radius: .9rem; box-shadow: 0 3px 12px var(--c-40394324); display: inline-flex; height: 3.45rem; justify-content: center; width: 3.45rem; }
 .brand-logo { display: block; height: 3.15rem; object-fit: contain; padding: .12rem; width: 3.15rem; }
 .profile-menu { margin-left: auto; position: relative; }
 .profile-menu summary { cursor: pointer; list-style: none; }
@@ -370,3 +370,26 @@ button:disabled { cursor: not-allowed; opacity: .48; }
     .recording-filter-options { grid-template-columns: minmax(0, 1fr); min-width: calc(100vw - 2rem); }
     .recording-filters .sort-direction, .recording-filters .clear-filters { justify-self: start; }
   }
+
+.local-only-notice {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--c-d69e43);
+  font-size: 0.9rem;
+}
+
+.orphan-cleanup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--c-d69e43);
+  border-radius: 8px;
+}
+
+.orphan-cleanup p {
+  margin: 0;
+}

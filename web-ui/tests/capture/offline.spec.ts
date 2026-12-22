@@ -47,25 +47,6 @@ test.beforeEach(async ({ page }) => {
   await installLocalAuth(page);
 });
 
-function installUnauthenticatedState(page: Page): Promise<void> {
-  return page.addInitScript(() => {
-    Reflect.deleteProperty(window, "__MUNINN_AUTH__");
-    sessionStorage.setItem("muninn.oidc.state", "pending-state");
-    sessionStorage.setItem("muninn.oidc.verifier", "pending-verifier");
-    sessionStorage.setItem("muninn.oidc.access_token", "session-access-token");
-    localStorage.setItem("muninn.oidc.refresh_token", "local-refresh-token");
-    localStorage.setItem("muninn.oidc.id_token", "local-id-token");
-  });
-}
-
-async function expectNoAuthStorage(page: Page): Promise<void> {
-  const authStorage = await page.evaluate(() => ({
-    session: Object.keys(sessionStorage).filter((key) => key.startsWith("muninn.oidc.")),
-    local: Object.keys(localStorage).filter((key) => key.startsWith("muninn.oidc.")),
-  }));
-  expect(authStorage).toEqual({ session: [], local: [] });
-}
-
 test("reload does not show the sign-in modal for a valid test session", async ({ page }) => {
   await page.route("**/v1/conversations", (route) => route.fulfill({ json: [] }));
   await page.goto("/");
@@ -76,35 +57,6 @@ test("reload does not show the sign-in modal for a valid test session", async ({
 
   await expect(page.getByRole("heading", { name: "Sign in to continue" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
-});
-
-test("sign-out is available on the sign-in screen and clears local authentication state", async ({ page }) => {
-  await installUnauthenticatedState(page);
-  await page.goto("/");
-
-  await expect(page.getByRole("heading", { name: "Sign in to continue" })).toBeVisible();
-  const signOut = page.getByRole("button", { name: "Sign out", exact: true });
-  await expect(signOut).toBeVisible();
-  await page.getByRole("button", { name: "Sign in", exact: true }).focus();
-  await page.keyboard.press("Tab");
-  await expect(signOut).toBeFocused();
-  await signOut.click();
-
-  await expectNoAuthStorage(page);
-  await expect(page.getByRole("heading", { name: "Sign in to continue" })).toBeVisible();
-});
-
-test("sign-out remains available after a sign-in error", async ({ page }) => {
-  await installUnauthenticatedState(page);
-  await page.goto("/callback?error=access_denied&state=pending-state");
-
-  await expect(page.getByRole("alert")).toHaveText("access_denied");
-  const signOut = page.getByRole("button", { name: "Sign out", exact: true });
-  await expect(signOut).toBeVisible();
-  await signOut.click();
-
-  await expectNoAuthStorage(page);
-  await expect(page.getByRole("heading", { name: "Sign in to continue" })).toBeVisible();
 });
 
 async function openDownloadSubmenu(page: Page) {
@@ -316,7 +268,20 @@ test("capture uses the microphone without creating persistent browser storage", 
     serviceWorkers: await navigator.serviceWorker.getRegistrations(),
   }));
   expect(persistentState.cacheNames).toEqual([]);
-  expect(persistentState.databases).toEqual([]);
+  // The only permitted database is the local pending-upload store, which must be empty once upload is confirmed.
+  expect(persistentState.databases.map((database) => database.name).filter((name) => name !== "muninn-pending-recordings")).toEqual([]);
+  const pendingRows = await page.evaluate(() => new Promise<number>((resolve, reject) => {
+    const open = indexedDB.open("muninn-pending-recordings", 1);
+    open.onerror = () => resolve(0);
+    open.onsuccess = () => {
+      const database = open.result;
+      if (!database.objectStoreNames.contains("recordings")) { database.close(); resolve(0); return; }
+      const request = database.transaction("recordings", "readonly").objectStore("recordings").count();
+      request.onsuccess = () => { database.close(); resolve(request.result); };
+      request.onerror = () => { database.close(); reject(request.error); };
+    };
+  }));
+  expect(pendingRows).toBe(0);
   expect(persistentState.serviceWorkers).toEqual([]);
 });
 

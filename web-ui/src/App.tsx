@@ -1,10 +1,13 @@
 import { FormEvent, KeyboardEvent as ReactKeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, matchPath, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
 
-import { ApiClient, ApiError, AuthSession, Conversation, ConversationSpeaker, Note, OfflineError, ProcessingJob, SpeakerMapping, Summary, Transcript, jsonDownloadFilename, recordingMediaType } from "./api";
+import { ApiClient, ApiError, AuthSession, Conversation, ConversationSpeaker, Note, OfflineError, ProcessingJob, SessionExpiredError, SpeakerMapping, Summary, Transcript, jsonDownloadFilename, recordingMediaType } from "./api";
 import { noteOffsetSeconds, PendingRecording, useAudioCapture } from "./capture";
+import { deletePendingRecording, listPendingRecordings, savePendingRecording } from "./pending-uploads";
 
 type UploadStatus = "creating" | "uploading" | "uploaded" | "failed";
+
+const inactivityLogoutMessage = "You were automatically logged out due to inactivity.";
 type MetadataDraft = Pick<Conversation, "name" | "description" | "people" | "tags">;
 type ImportJob = { file: File; conversationId: string; occurredAt: string; status: UploadStatus; error: string | null };
 type RecordingSortKey = "date" | "name";
@@ -46,10 +49,11 @@ function startNativeDownload(url: string): void {
 
 function messageFor(error: unknown): string {
   if (error instanceof OfflineError) return error.message;
+  if (error instanceof SessionExpiredError) return inactivityLogoutMessage;
   if (error instanceof ApiError && error.status === 409) return "This conversation changed elsewhere. Refresh before editing again.";
-  if (error instanceof ApiError && error.status === 401) return "Unauthorized. Your account is not authorized to use this application.";
+  if (error instanceof ApiError && error.status === 401) return inactivityLogoutMessage;
   if (error instanceof ApiError && error.status === 403) return "Your account does not have permission for this action.";
-  return "Upload failed. The recording is still held in this tab and can be retried.";
+  return "Upload failed. The recording is still held in this browser and can be retried.";
 }
 
 function formatTime(seconds: number): string {
@@ -391,6 +395,8 @@ function RecordingLibrary({
   onRecord,
   onRetryImport,
   onSelect,
+  orphans,
+  onCleanupOrphans,
 }: {
   conversations: Conversation[];
   error: string | null;
@@ -401,6 +407,8 @@ function RecordingLibrary({
   onRecord: () => void;
   onRetryImport: () => void;
   onSelect: (item: Conversation) => void;
+  orphans: Conversation[];
+  onCleanupOrphans: () => void;
 }) {
   const importInput = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -462,6 +470,10 @@ function RecordingLibrary({
       </div>
     </header>
     {error && <p role="alert" className="error">{error}</p>}
+    {orphans.length > 0 && <div className="orphan-cleanup" role="status">
+      <p>{orphans.length} recording{orphans.length === 1 ? " has" : "s have"} no audio and {orphans.length === 1 ? "was" : "were"} left behind by a failed upload.</p>
+      <button className="secondary" onClick={onCleanupOrphans} type="button">Clean up {orphans.length} incomplete recording{orphans.length === 1 ? "" : "s"}</button>
+    </div>}
     {importJob && <div className="import-status">
       <span role="status">{importJob.status === "creating" ? "Preparing import…" : importJob.status === "uploading" ? `Importing ${importJob.file.name}…` : "Import failed"}</span>
       {importJob.error && <p role="alert" className="error">{importJob.error}</p>}
@@ -605,6 +617,9 @@ function RecordingDetail({
       <p>Recorded {new Date(recording.occurredAt).toLocaleString()}</p>
     </div>
     <div className="detail-card">
+      <p className="local-only-notice" role="status">
+        Stored only in this browser until the server confirms the upload. Do not clear this browser's site data before then.
+      </p>
       {previewUrl
         ? <RecordingPlayer
           source={{ kind: "local", url: previewUrl }}
@@ -2005,7 +2020,9 @@ function Review({
                     ? "Transcription queued"
                     : transcriptJob?.state === "running"
                       ? "Transcribing…"
-                       : conversation.transcript_available ? "Re-transcribe" : "Retry transcription"}</button>}
+                       : transcriptJob?.state === "failed" || transcriptJob?.state === "cancelled" || !conversation.transcript_available
+                         ? "Retry transcription"
+                         : "Re-transcribe"}</button>}
                 {canDownloadArtifacts && <div className="conversation-download-group">
                   <button
                     aria-controls={downloadMenuOpen ? "conversation-download-menu" : undefined}
@@ -2516,8 +2533,18 @@ export function App({ session }: { session: AuthSession }) {
   }, [capture.pending?.blob, uploadStatus]);
 
   const uploadRecording = useCallback(async (recording: PendingRecording) => {
-    setUploadStatus("creating");
     setUploadError(null);
+    setUploadStatus("creating");
+    // Persist the blob locally before any network work. The local copy is removed
+    // only after the server confirms the upload, so a failed or interrupted upload
+    // never loses the recording.
+    try {
+      await savePendingRecording({ conversationId: recording.conversationId, occurredAt: recording.occurredAt, blob: recording.blob });
+    } catch {
+      setUploadStatus("failed");
+      setUploadError("This browser could not keep a local copy of the recording, so the upload was not started.");
+      return;
+    }
     try {
       const created = await api.createConversation(recording.conversationId, recording.occurredAt);
       setRecordingConversation(created);
@@ -2525,17 +2552,47 @@ export function App({ session }: { session: AuthSession }) {
       navigateRef.current(`/recordings/${recording.conversationId}`, { replace: true });
       setUploadStatus("uploading");
       await api.uploadRecording(recording.conversationId, recording.blob);
-      const items = await api.listConversations();
-      const uploaded = items.find((item) => item.id === recording.conversationId) ?? { ...created, recording_available: true, sync_state: "processing" };
-      setConversations(items);
-      setRecordingConversation(uploaded);
+      await deletePendingRecording(recording.conversationId).catch(() => undefined);
       setUploadStatus("uploaded");
       capture.discard();
+      const items = await api.listConversations().catch(() => null);
+      if (items) {
+        setConversations(items);
+        const uploaded = items.find((item) => item.id === recording.conversationId);
+        if (uploaded) setRecordingConversation(uploaded);
+      }
     } catch (error) {
+      if (error instanceof SessionExpiredError) {
+        // The session ended, so the app is about to unmount. The local copy stays in
+        // IndexedDB and uploads automatically after the next sign-in.
+        return;
+      }
       setUploadStatus("failed");
       setUploadError(messageFor(error));
     }
   }, [api, capture.discard]);
+
+  // Pick up recordings saved locally by an earlier page load or session. Runs only
+  // when no recording is already active, so one upload finishes before the next starts.
+  useEffect(() => {
+    if (capture.pending || uploadStatus === "creating" || uploadStatus === "uploading" || uploadStatus === "failed") return;
+    let active = true;
+    void listPendingRecordings().then((rows) => {
+      if (!active || rows.length === 0 || capture.pending) return;
+      const next = rows[0];
+      setUploadStatus(null);
+      setUploadError(null);
+      setRecordingConversation(null);
+      capture.restore({ blob: next.blob, conversationId: next.conversationId, occurredAt: next.occurredAt });
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [capture.pending, capture.restore, uploadStatus]);
+
+  // Recordings still held only in this browser, used to flag and protect them in the library.
+  const [localPendingIds, setLocalPendingIds] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    void listPendingRecordings().then((rows) => setLocalPendingIds(new Set(rows.map((row) => row.conversationId)))).catch(() => undefined);
+  }, [capture.pending, uploadStatus]);
 
   const uploadImportedRecording = useCallback(async (job: ImportJob) => {
     const updateJob = (status: UploadStatus, error: string | null = null) => {
@@ -2599,11 +2656,12 @@ export function App({ session }: { session: AuthSession }) {
       try {
         await api.deleteConversation(recordingConversation.id);
         await load();
-      } catch {
-        setUploadError("The conversation could not be discarded.");
+      } catch (error) {
+        setUploadError(error instanceof SessionExpiredError ? inactivityLogoutMessage : "The conversation could not be discarded.");
         return;
       }
     }
+    await deletePendingRecording(capture.pending.conversationId).catch(() => undefined);
     capture.discard();
     setRecordingConversation(null);
     setUploadStatus(null);
@@ -2656,6 +2714,7 @@ export function App({ session }: { session: AuthSession }) {
   function deleteConversation(conversationId: string) {
     setConversations((items) => items.filter((item) => item.id !== conversationId));
     if (capture.pending?.conversationId === conversationId) {
+      void deletePendingRecording(conversationId).catch(() => undefined);
       capture.discard();
       setRecordingConversation(null);
       setUploadStatus(null);
@@ -2663,6 +2722,27 @@ export function App({ session }: { session: AuthSession }) {
     }
     void load();
   }
+
+  // Conversations with no audio that this browser is not still holding: failed or abandoned uploads.
+  const orphanConversations = useMemo(() => conversations.filter((item) => !item.recording_available
+    && item.id !== capture.pending?.conversationId
+    && !localPendingIds.has(item.id)), [capture.pending?.conversationId, conversations, localPendingIds]);
+
+  const cleanupOrphans = useCallback(async () => {
+    const count = orphanConversations.length;
+    if (count === 0) return;
+    if (!window.confirm(`Delete ${count} recording${count === 1 ? "" : "s"} that never received audio? This cannot be undone.`)) return;
+    const failed: string[] = [];
+    for (const item of orphanConversations) {
+      try {
+        await api.deleteConversation(item.id);
+      } catch {
+        failed.push(item.name);
+      }
+    }
+    await load();
+    setListError(failed.length ? `Could not delete ${failed.length} recording${failed.length === 1 ? "" : "s"}. Try again.` : null);
+  }, [api, load, orphanConversations]);
 
   const retryUploadOnRoute = useCallback(() => retryUpload(), [retryUpload]);
   const showBreadcrumb = Boolean(detailId && detailId !== "new");
@@ -2709,6 +2789,8 @@ export function App({ session }: { session: AuthSession }) {
           onRecord={beginRecording}
           onRetryImport={retryImport}
           onSelect={(item) => navigate(`/recordings/${item.id}`)}
+          orphans={session.capabilities.has("deletion:write") ? orphanConversations : []}
+          onCleanupOrphans={cleanupOrphans}
         />} />
         <Route path="/recordings/new" element={<NewRecordingRoute
           capture={capture}

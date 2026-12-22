@@ -23,6 +23,16 @@ export function useAudioCapture() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const startedAt = useRef<number | null>(null);
 
+  // Re-attach a recording that was saved in IndexedDB before a reload or sign-out.
+  // Ignored while a live recording is in progress so it never interrupts capture.
+  const restore = useCallback((recording: PendingRecording) => {
+    if (recorder.current) return;
+    chunks.current = [];
+    setError(null);
+    setPending(recording);
+    setState("ready");
+  }, []);
+
   const discard = useCallback(() => {
     chunks.current = [];
     setPending(null);
@@ -129,5 +139,5 @@ export function useAudioCapture() {
     return () => window.clearInterval(timer);
   }, [state]);
 
-  return { state, setState, pending, analyser, error, setError, elapsedSeconds, start, stop, discard };
+  return { state, setState, pending, analyser, error, setError, elapsedSeconds, start, stop, discard, restore };
 }

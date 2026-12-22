@@ -13,6 +13,7 @@ const apiProxy = {
   },
   "/healthz": process.env.MUNINN_API_PROXY_TARGET ?? "http://127.0.0.1:5000",
   "/readyz": process.env.MUNINN_API_PROXY_TARGET ?? "http://127.0.0.1:5000",
+  "/logout": process.env.MUNINN_API_PROXY_TARGET ?? "http://127.0.0.1:5000",
 };
 
 export default defineConfig(({ mode }) => ({

@@ -205,14 +205,10 @@ export function millisecondsUntilRefresh(expiresAt: number, now = Date.now(), bu
   return Math.max(0, expiresAt - now - buffer);
 }
 
-export async function endLogin(idToken?: string): Promise<void> {
+export function endLogin(): void {
   clearAuthState();
-  const metadata = await discoverProvider();
-  if (!metadata.end_session_endpoint) return;
-  const logoutUrl = new URL(metadata.end_session_endpoint);
-  logoutUrl.searchParams.set("client_id", clientId);
+  const logoutUrl = new URL("/logout", window.location.origin);
   logoutUrl.searchParams.set("post_logout_redirect_uri", window.location.origin);
-  if (idToken) logoutUrl.searchParams.set("id_token_hint", idToken);
   window.location.assign(logoutUrl);
 }
 
