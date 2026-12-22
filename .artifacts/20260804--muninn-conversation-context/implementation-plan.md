@@ -22,7 +22,7 @@ the whole conversation; the first release has no archive feature or archive stat
 ## Project Commands
 
 The root Makefile is the canonical execution interface, with component targets dispatched to `api/`, `web-ui/`,
-`mobile-ui/`, and `infra/`. Task 01 must implement the first-release gates while retaining the established component
+`android-ui/`, and `infra/`. Task 01 must implement the first-release gates while retaining the established component
 ownership. The graph is a dependency reference; every target has its own executable procedure below.
 
 | Target                        | Dependencies                                                    | Recipe or required evidence                                                                                                                                                                                                                                                                               |
@@ -38,7 +38,7 @@ ownership. The graph is a dependency reference; every target has its own executa
 | `qa/deploy`                   | `deploy/lint`                                                   | Explicit opt-in command. Installs the homelab plus QA fake-provider values, runs `uv run --project api pytest api/tests/deploy/test_release.py -m deployed`, and collects `.artifacts/deploy/` evidence                                                                                                   |
 | `client/web-install`          | none                                                            | `corepack pnpm --dir web-ui install --frozen-lockfile`                                                                                                                                                                                                                                                    |
 | `client/web-check`            | `client/web-install`                                            | `pnpm --dir web-ui typecheck`, `pnpm --dir web-ui lint`, and `pnpm --dir web-ui build`                                                                                                                                                                                                                    |
-| `client/build`                | `client/web-check`                                              | `pnpm --dir web-ui build` and `mobile-ui/gradlew --no-daemon -p mobile-ui assembleDebug`                                                                                                                                                                                                                  |
+| `client/build`                | `client/web-check`                                              | `pnpm --dir web-ui build` and `android-ui/gradlew --no-daemon -p android-ui assembleDebug`                                                                                                                                                                                                                  |
 | `client/android-instrumented` | none                                                            | Runs package `app.muninn.capture` on a connected API 35 emulator or device                                                                                                                                                                                                                                |
 | `client/test`                 | `client/web-install client/android-instrumented`                | Runs web, browser, Android unit, lint, and instrumented tests                                                                                                                                                                                                                                             |
 | `client/cli`                  | `qa/test`                                                       | `uv run --project api pytest api/tests/client/test_cli.py api/tests/client/test_auth.py`                                                                                                                                                                                                                  |
@@ -408,7 +408,7 @@ Expected Output:
 This exact package command reports zero failed instrumentation tests:
 
 ```shell
-mobile-ui/gradlew --no-daemon -p mobile-ui connectedDebugAndroidTest \
+android-ui/gradlew --no-daemon -p android-ui connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.package=app.muninn.capture
 ```
 
@@ -561,7 +561,7 @@ recorded replica counts, and readiness passes without dispatching tombstoned wor
 - [Python package](../../api/src/muninn)
 - [API tests](../../api/tests)
 - [Web client](../../web-ui)
-- [Android client](../../mobile-ui)
+- [Android client](../../android-ui)
 - [Infrastructure](../../infra)
 
 All links resolve within the current worktree from this artifact directory. Update the README to remove the statements
@@ -824,9 +824,9 @@ platform-backed encryption. Android is the only client with offline/local audio-
   footprint. Uncache removes only local audio for a remotely retained conversation.
 - AC07: Accepted source recordings remain local for 30 days after server acknowledgment, then clean up automatically.
   Deletion acknowledgment removes all local conversation data and stale operations.
-- AC08: Instrumented tests under `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/` prove the fullscreen,
+- AC08: Instrumented tests under `android-ui/app/src/androidTest/kotlin/app/muninn/capture/` prove the fullscreen,
   widget, deadline-warning, foreground-denied fallback, distinct-sound, background, UI-close, process-death, and reboot
-  behaviors. `mobile-ui/app/src/test/kotlin/app/muninn/capture/RecordingStateMachineTest.kt` covers the state model.
+  behaviors. `android-ui/app/src/test/kotlin/app/muninn/capture/RecordingStateMachineTest.kt` covers the state model.
 
 
 #### Steps
@@ -843,9 +843,9 @@ platform-backed encryption. Android is the only client with offline/local audio-
   server recording retrieval. Do not implement note UI, persistence, routes, authorization, client stubs, or note
   tests; Task 09 owns all note work. Never cache web behavior in this client contract.
 - Add `CaptureScreenTest.kt`, `CaptureWidgetTest.kt`, `CaptureDeadlineTest.kt`, and `CaptureLifecycleTest.kt` under the
-  exact `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/` package path. Cover emulator/network faults,
+  exact `android-ui/app/src/androidTest/kotlin/app/muninn/capture/` package path. Cover emulator/network faults,
   foreground-denied behavior, sounds, process death, reboot, permissions, and storage exhaustion.
-- Run `make client/android-instrumented` and `mobile-ui/gradlew --no-daemon -p mobile-ui testDebugUnitTest`. Do not
+- Run `make client/android-instrumented` and `android-ui/gradlew --no-daemon -p android-ui testDebugUnitTest`. Do not
   close Task 07 until these pass. `client/test`, `qa/full`, and `qa` include the instrumented package; Task 12 repeats
   foreground-warning and sound checks on a real device because emulator foreground policy and speaker output can differ.
 - Update Task 07's `D-AC` evidence rows to the exact package paths and AC01 through AC08 anchors, then run `make
@@ -929,7 +929,7 @@ write operation. MCP never receives database, queue, or object-store credentials
   are `context:read`; the explicit tool requires `notes:agent:create`.
 - Add OpenCode and Claude configuration examples without secrets and host-specific contract tests.
 - Complete the deferred web, Android, and CLI note integrations only after the note routes pass. Add
-  `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/NoteScreenTest.kt`, `web-ui/tests/admin/notes.spec.ts`, and
+  `android-ui/app/src/androidTest/kotlin/app/muninn/capture/NoteScreenTest.kt`, `web-ui/tests/admin/notes.spec.ts`, and
   `api/tests/client/test_notes.py`, then add all four note evidence paths to the Task 09 traceability row.
 - Run `uv run --project api pytest api/tests/api/test_notes.py api/tests/client/test_notes.py
   api/tests/mcp/test_delegated_session.py`, `pnpm --dir web-ui playwright test tests/admin/notes.spec.ts`,
@@ -1110,9 +1110,9 @@ explicitly produce or run. A task is not complete until its listed evidence exis
 | C03     | Task 07    | Task 07 AC01-AC08                                                             | `docs/acceptance-traceability.md`; `make qa/traceability`                                                                                                                                                                              | After Task 07 tests; before Task 08             |
 | S01     | Task 11    | Task 11 AC07-AC08 and `Backup and restore contract`                           | `api/tests/recovery/test_backup_concurrent_writes.py`; `uv run --project api pytest api/tests/recovery/test_cross_store_restore.py api/tests/recovery/test_backup_concurrent_writes.py api/tests/recovery/test_deletion_expiration.py` | After Task 10; before Task 12                   |
 | S02     | Task 09    | Task 09 AC01-AC02                                                             | `api/tests/api/test_notes.py`; `uv run --project api pytest api/tests/api/test_notes.py api/tests/client/test_notes.py api/tests/mcp/test_delegated_session.py`                                                                        | After Task 08; before Task 12                   |
-| S03     | Task 09    | Task 09 AC07                                                                  | `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/NoteScreenTest.kt`; `make client/android-instrumented`                                                                                                                        | After note routes; before Task 12               |
-| S04     | Task 07    | Task 07 AC02-AC03                                                             | `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/CaptureDeadlineTest.kt`; `make client/android-instrumented`                                                                                                                   | During Task 07                                  |
-| S05     | Task 07    | Task 07 AC08 and `client/android-instrumented`                                | `mobile-ui/app/src/androidTest/kotlin/app/muninn/capture/CaptureLifecycleTest.kt`; `make client/android-instrumented`; `uv run --project api pytest api/tests/commands/test_make_targets.py`                                           | During Task 07; `make qa` repeats it in Task 12 |
+| S03     | Task 09    | Task 09 AC07                                                                  | `android-ui/app/src/androidTest/kotlin/app/muninn/capture/NoteScreenTest.kt`; `make client/android-instrumented`                                                                                                                        | After note routes; before Task 12               |
+| S04     | Task 07    | Task 07 AC02-AC03                                                             | `android-ui/app/src/androidTest/kotlin/app/muninn/capture/CaptureDeadlineTest.kt`; `make client/android-instrumented`                                                                                                                   | During Task 07                                  |
+| S05     | Task 07    | Task 07 AC08 and `client/android-instrumented`                                | `android-ui/app/src/androidTest/kotlin/app/muninn/capture/CaptureLifecycleTest.kt`; `make client/android-instrumented`; `uv run --project api pytest api/tests/commands/test_make_targets.py`                                           | During Task 07; `make qa` repeats it in Task 12 |
 | S06     | Task 10    | Task 10 AC07 and `qa/deploy`                                                  | `infra/helm/muninn/values-qa-fake-provider.yaml`; `make qa/deploy`                                                                                                                                                                     | After chart lint; before Task 11                |
 | S07     | Task 01    | Task 01 command-evidence step and this ledger                                 | `api/tests/commands/test_make_targets.py`; `uv run --project api pytest api/tests/commands/test_make_targets.py`                                                                                                                       | First; rechecked by each owning task            |
 | S08     | Task 03    | `docs/api-contract.md` authentication matrix and error table                  | `api/tests/auth/test_contract.py`; `uv run --project api pytest api/tests/auth/test_contract.py`                                                                                                                                       | After Task 01; before Tasks 04, 06, 08, and 09  |
@@ -1130,8 +1130,8 @@ Use these exact files and supported versions. Regenerate only the named lockfile
 | Python runtime       | `api/src/muninn/api.py`, `api/src/muninn/auth/`, `api/src/muninn/domain/`, `api/src/muninn/storage/`, `api/src/muninn/queue/`                                                                                                              | FastAPI 0.115.6, Uvicorn 0.34.0, Pydantic 2.13.3, pydantic-settings 2.7.1, SQLAlchemy 2.0.37, Alembic 1.14.1, psycopg 3.2.3, nats-py 2.9.0, boto3 1.36.11, PyJWT 2.10.1, httpx 0.28.1, python-multipart 0.0.20                  |
 | Python project stack | `api/src/muninn/cli/`, `api/src/muninn/client/`                                                                                                                                                                                            | auto-name-enum 4.2.0, loguru 0.7.3, py-buzz 8.1.2, typerdrive 0.9.9, typer-repyt 0.9.2, typer 0.15.2                                                                                                                            |
 | Python development   | `api/tests/`, `api/tests/containers/`                                                                                                                                                                                                      | pytest 8.3.4, pytest-cov 6.0.0, pytest-mock 3.14.0, pytest-pretty 1.2.0, testcontainers 4.10.0, Ruff 0.9.7, Ty 0.0.75, Typos 1.29.10                                                                                            |
-| Android build        | `mobile-ui/settings.gradle.kts`, `mobile-ui/build.gradle.kts`, `mobile-ui/app/build.gradle.kts`, `mobile-ui/gradle/libs.versions.toml`, `mobile-ui/gradle/wrapper/gradle-wrapper.properties`, `mobile-ui/gradlew`, `mobile-ui/gradlew.bat` | Kotlin 2.0.21, AGP 8.7.3, Gradle 8.9, Java 17, SDK 35, min SDK 29; Gradle dependency locking in `mobile-ui/gradle.lockfile`                                                                                                     |
-| Android packages     | `mobile-ui/app/src/main/`, `mobile-ui/app/src/test/`, `mobile-ui/app/src/androidTest/`                                                                                                                                                     | Compose BOM 2025.02.00, activity-compose 1.10.1, lifecycle-runtime-compose 2.8.7, Room 2.7.0, WorkManager 2.10.1, security-crypto 1.1.0-alpha06, Media3 1.5.1, JUnit 4.13.2, AndroidX test 1.6.1, Espresso 3.7.0, MockK 1.13.16 |
+| Android build        | `android-ui/settings.gradle.kts`, `android-ui/build.gradle.kts`, `android-ui/app/build.gradle.kts`, `android-ui/gradle/libs.versions.toml`, `android-ui/gradle/wrapper/gradle-wrapper.properties`, `android-ui/gradlew`, `android-ui/gradlew.bat` | Kotlin 2.0.21, AGP 8.7.3, Gradle 8.9, Java 17, SDK 35, min SDK 29; Gradle dependency locking in `android-ui/gradle.lockfile`                                                                                                     |
+| Android packages     | `android-ui/app/src/main/`, `android-ui/app/src/test/`, `android-ui/app/src/androidTest/`                                                                                                                                                     | Compose BOM 2025.02.00, activity-compose 1.10.1, lifecycle-runtime-compose 2.8.7, Room 2.7.0, WorkManager 2.10.1, security-crypto 1.1.0-alpha06, Media3 1.5.1, JUnit 4.13.2, AndroidX test 1.6.1, Espresso 3.7.0, MockK 1.13.16 |
 | Web build            | `web-ui/package.json`, `web-ui/pnpm-lock.yaml`, `web-ui/tsconfig.json`, `web-ui/tsconfig.node.json`, `web-ui/vite.config.ts`, `web-ui/eslint.config.js`, `web-ui/playwright.config.ts`, `web-ui/index.html`                                | Node 22.14.0, pnpm 10.6.2; `web-ui/pnpm-lock.yaml` is the web lockfile                                                                                                                                                          |
 | Web packages         | `web-ui/src/`, `web-ui/tests/`                                                                                                                                                                                                             | React 19.0.0, react-dom 19.0.0, react-router 7.1.5, TypeScript 5.7.3, Vite 6.1.0, Vitest 3.0.5, Playwright 1.50.1, ESLint 9.19.0                                                                                                |
 | Deployment           | `infra/helm/muninn/`, `infra/helm/muninn/values-homelab.yaml`, `devspace.yaml`, `infra/cloudflared/`                                                                                                                                       | PostgreSQL 18, NATS 2.10.26 with JetStream, Kubernetes/microk8s 1.31.4, Helm 3.16.4, DevSpace 6.3.3; chart dependencies are vendored or locked in `infra/helm/muninn/Chart.lock`                                                |

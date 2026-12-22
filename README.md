@@ -10,7 +10,7 @@ Muninn is a self-hosted, AI assisted meeting note taker that records, transcribe
 ## Monorepo Components
 
 - `api/`: FastAPI service, workers, migrations, Python packaging, and tests
-- `mobile-ui/`: Android application and tests
+- `android-ui/`: Android application and tests
 - `web-ui/`: React/Vite application and browser tests
 - `docs/`: Zensical documentation project
 - `infra/`: Helm charts and operational scripts

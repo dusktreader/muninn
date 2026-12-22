@@ -173,12 +173,15 @@ def main() -> int:
         f'{keycloak} config credentials --server http://localhost:8080 --realm master --user "$KC_BOOTSTRAP_ADMIN_USERNAME" --password "$KC_BOOTSTRAP_ADMIN_PASSWORD" >/dev/null 2>&1',
     )
     client_id = resource_id(kcadm(args.namespace, pod, "get", "clients", "-r", "master", "-q", "clientId=muninn-web", "--fields", "id", "--format", "csv", "--noquotes"))
+    android_client_id = resource_id(kcadm(args.namespace, pod, "get", "clients", "-r", "master", "-q", "clientId=muninn-android", "--fields", "id", "--format", "csv", "--noquotes"))
     existing_user_id = resource_id(kcadm(args.namespace, pod, "get", "users", "-r", "master", "-q", "username=test-user", "--fields", "id", "--format", "csv", "--noquotes"))
     capabilities_mapper = mapper_id(args.namespace, pod, client_id, "muninn-capabilities") if client_id else ""
     capabilities_configured = bool(client_id and capabilities_mapper and mapper_configured(args.namespace, pod, client_id, capabilities_mapper))
+    android_capabilities_mapper = mapper_id(args.namespace, pod, android_client_id, "muninn-capabilities") if android_client_id else ""
+    android_capabilities_configured = bool(android_client_id and android_capabilities_mapper and mapper_configured(args.namespace, pod, android_client_id, android_capabilities_mapper))
     user_attributes = json.loads(kcadm(args.namespace, pod, "get", f"users/{existing_user_id}", "-r", "master", "--format", "json")) if existing_user_id else {}
-    if client_id and existing_user_id and capabilities_configured and "capabilities" in user_attributes.get("attributes", {}):
-        console.print("Keycloak already configured for muninn-web and test-user; skipping setup.")
+    if client_id and android_client_id and existing_user_id and capabilities_configured and android_capabilities_configured and "capabilities" in user_attributes.get("attributes", {}):
+        console.print("Keycloak already configured for muninn-web, muninn-android, and test-user; skipping setup.")
         return 0
 
     kcadm(args.namespace, pod, "update", "users/profile", "-r", "master", "-s", "unmanagedAttributePolicy=ADMIN_EDIT", capture_output=False)
@@ -213,6 +216,34 @@ def main() -> int:
     configure_mapper(args.namespace, pod, client_id, "muninn-api-audience", "oidc-audience-mapper", {"included.custom.audience": "muninn-api", "access.token.claim": "true", "id.token.claim": "false"})
     configure_mapper(args.namespace, pod, client_id, "muninn-capabilities", "oidc-usermodel-attribute-mapper", {"user.attribute": "capabilities", "claim.name": "capabilities", "jsonType.label": "String", "multivalued": "true", "access.token.claim": "true", "id.token.claim": "false", "userinfo.token.claim": "false"})
 
+    android_client_settings = [
+        "-s",
+        "enabled=true",
+        "-s",
+        "publicClient=true",
+        "-s",
+        "standardFlowEnabled=true",
+        "-s",
+        "directAccessGrantsEnabled=false",
+        "-s",
+        "implicitFlowEnabled=false",
+        "-s",
+        "serviceAccountsEnabled=false",
+        "-s",
+        'attributes."pkce.code.challenge.method"=S256',
+        "-s",
+        'redirectUris=["com.muninn.app:/oauth2redirect"]',
+        "-s",
+        "webOrigins=[]",
+    ]
+    if not android_client_id:
+        kcadm(args.namespace, pod, "create", "clients", "-r", "master", "-s", "clientId=muninn-android", *android_client_settings, capture_output=False)
+        android_client_id = resource_id(kcadm(args.namespace, pod, "get", "clients", "-r", "master", "-q", "clientId=muninn-android", "--fields", "id", "--format", "csv", "--noquotes"))
+    else:
+        kcadm(args.namespace, pod, "update", f"clients/{android_client_id}", "-r", "master", *android_client_settings, capture_output=False)
+    configure_mapper(args.namespace, pod, android_client_id, "muninn-api-audience", "oidc-audience-mapper", {"included.custom.audience": "muninn-api", "access.token.claim": "true", "id.token.claim": "false"})
+    configure_mapper(args.namespace, pod, android_client_id, "muninn-capabilities", "oidc-usermodel-attribute-mapper", {"user.attribute": "capabilities", "claim.name": "capabilities", "jsonType.label": "String", "multivalued": "true", "access.token.claim": "true", "id.token.claim": "false", "userinfo.token.claim": "false"})
+
     user_settings = ["-s", "enabled=true", "-s", "emailVerified=true"]
     if not existing_user_id:
         kcadm(args.namespace, pod, "create", "users", "-r", "master", "-s", "username=test-user", *user_settings, capture_output=False)
@@ -225,7 +256,7 @@ def main() -> int:
         console.print("[red]Failed to set test-user capabilities attribute.[/red]")
         return 1
     kcadm(args.namespace, pod, "update", f"users/{existing_user_id}/reset-password", "-r", "master", "-s", "type=password", "-s", "value=test-pass", "-s", "temporary=false", "-n", capture_output=False)
-    console.print("Configured muninn-web and test-user in realm master.")
+    console.print("Configured muninn-web, muninn-android, and test-user in realm master.")
     return 0
 
 

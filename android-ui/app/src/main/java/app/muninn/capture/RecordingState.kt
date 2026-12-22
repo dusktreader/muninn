@@ -9,6 +9,8 @@ data class CaptureState(
     val deadlineAtMillis: Long? = null,
     val elapsedMillis: Long = 0,
     val warningPlayed: Boolean = false,
+    val amplitudeSamples: List<Float> = emptyList(),
+    val completedRecordingId: String? = null,
 )
 
 enum class StopReason { USER, DEADLINE, RECOVERABLE_FAULT, IRRECOVERABLE_FAULT }
@@ -58,7 +60,7 @@ class RecordingStateMachine(
         return true
     }
 
-    fun finalized() { state = CaptureState() }
+    fun finalized(recordingId: String? = null) { state = CaptureState(completedRecordingId = recordingId) }
 }
 
 sealed interface TickResult {

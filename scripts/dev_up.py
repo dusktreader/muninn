@@ -10,6 +10,7 @@ import argparse
 import os
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -54,7 +55,8 @@ def api_ready(address: str) -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Start the local Muninn DevSpace session and web client.")
     parser.add_argument("namespace")
-    parser.add_argument("port", type=int)
+    parser.add_argument("--apk-port", type=int, default=18880)
+    parser.add_argument("--web-port", type=int, default=4173)
     args = parser.parse_args()
 
     if running_devspace(args.namespace):
@@ -80,6 +82,7 @@ def main() -> int:
         start_new_session=True,
     )
     web: subprocess.Popen[bytes] | None = None
+    apk_server: subprocess.Popen[bytes] | None = None
     cleaned = False
 
     def stop(process: subprocess.Popen[bytes], timeout: float) -> None:
@@ -103,9 +106,13 @@ def main() -> int:
         if cleaned:
             return
         cleaned = True
-        if web is not None:
-            stop(web, 5)
-        stop(devspace, 15)
+        for process, timeout in (
+            (apk_server, 5),
+            (web, 5),
+            (devspace, 15),
+        ):
+            if process is not None:
+                stop(process, timeout)
 
     def handle_signal(signum: int, _: object) -> None:
         cleanup()
@@ -127,8 +134,16 @@ def main() -> int:
         return 1
 
     console.print(f"[green]Muninn API is ready at http://{address}:5000.[/green]")
+    apk_server = subprocess.Popen(
+        [sys.executable, "-m", "http.server", str(args.apk_port)],
+        cwd=root / "android-ui" / "app" / "build" / "outputs" / "apk" / "debug",
+        start_new_session=True,
+    )
+    console.print(
+        f"[green]Android debug APK is available at http://0.0.0.0:{args.apk_port}/app-debug.apk.[/green]"
+    )
     web = subprocess.Popen(
-        ["corepack", "pnpm", "dev", "--host", "0.0.0.0", "--port", str(args.port), "--strictPort"],
+        ["corepack", "pnpm", "dev", "--host", "0.0.0.0", "--port", str(args.web_port), "--strictPort"],
         cwd=root / "web-ui",
         env={**os.environ, "MUNINN_API_PROXY_TARGET": f"http://{address}:5000"},
         start_new_session=True,

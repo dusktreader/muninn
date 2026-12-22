@@ -28,6 +28,9 @@ vars:
   VITE_MUNINN_API_URL:
     source: env
     default: ""
+  DEV_API_PORT:
+    source: env
+    default: "15000"
 profiles:
   - name: local
     patches:
@@ -90,7 +93,7 @@ dev:
     labelSelector:
       app: muninn-api
     ports:
-      - port: "1500:5000"
+      - port: "${DEV_API_PORT}:5000"
   keycloak:
     labelSelector:
       app: muninn-keycloak

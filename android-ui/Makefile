@@ -1,5 +1,7 @@
 default: help
 
+MUNINN_API_BASE_URL ?= http://10.0.2.2:5000
+MUNINN_OIDC_ISSUER_URL ?= http://10.0.2.2:18180/realms/master
 
 ## ==== Quality Control ================================================================================================
 
@@ -21,7 +23,7 @@ qa/instrumented:  ## Run instrumented tests
 ## ==== Build & Deploy =================================================================================================
 
 build:  ## Build the mobile app
-	./gradlew --no-daemon assembleDebug
+	./gradlew --no-daemon assembleDebug -PmuninnApiBaseUrl=$(MUNINN_API_BASE_URL) -PmuninnOidcIssuerUrl=$(MUNINN_OIDC_ISSUER_URL)
 
 
 ## ==== Helpers ========================================================================================================

@@ -100,13 +100,13 @@ than one task are listed under their first or primary owner.
 
 ### Task 07
 
-- CREATED: `mobile-ui/app/build.gradle.kts`
-- CREATED: `mobile-ui/app/src/main/AndroidManifest.xml`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/MainActivity.kt`
-- CREATED: `mobile-ui/build.gradle.kts`
-- CREATED: `mobile-ui/gradle/wrapper/gradle-wrapper.properties`
-- CREATED: `mobile-ui/gradlew`
-- CREATED: `mobile-ui/settings.gradle.kts`
+- CREATED: `android-ui/app/build.gradle.kts`
+- CREATED: `android-ui/app/src/main/AndroidManifest.xml`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/MainActivity.kt`
+- CREATED: `android-ui/build.gradle.kts`
+- CREATED: `android-ui/gradle/wrapper/gradle-wrapper.properties`
+- CREATED: `android-ui/gradlew`
+- CREATED: `android-ui/settings.gradle.kts`
 
 
 ### Task 08
@@ -316,19 +316,19 @@ unit tests for state transitions and widget hold protection.
 
 #### Android slice files
 
-- UPDATED: `mobile-ui/app/build.gradle.kts`
-- UPDATED: `mobile-ui/app/src/main/AndroidManifest.xml`
-- UPDATED: `mobile-ui/app/src/main/java/app/muninn/capture/MainActivity.kt`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/CaptureCoordinator.kt`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/CaptureWidget.kt`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/LocalStore.kt`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/RecordingService.kt`
-- CREATED: `mobile-ui/app/src/main/java/app/muninn/capture/RecordingState.kt`
-- CREATED: `mobile-ui/app/src/main/res/layout/capture_widget.xml`
-- CREATED: `mobile-ui/app/src/main/res/values/styles.xml`
-- CREATED: `mobile-ui/app/src/main/res/xml/capture_widget_info.xml`
-- CREATED: `mobile-ui/app/src/test/kotlin/app/muninn/capture/CaptureWidgetTest.kt`
-- CREATED: `mobile-ui/app/src/test/kotlin/app/muninn/capture/RecordingStateMachineTest.kt`
+- UPDATED: `android-ui/app/build.gradle.kts`
+- UPDATED: `android-ui/app/src/main/AndroidManifest.xml`
+- UPDATED: `android-ui/app/src/main/java/app/muninn/capture/MainActivity.kt`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/CaptureCoordinator.kt`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/CaptureWidget.kt`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/LocalStore.kt`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/RecordingService.kt`
+- CREATED: `android-ui/app/src/main/java/app/muninn/capture/RecordingState.kt`
+- CREATED: `android-ui/app/src/main/res/layout/capture_widget.xml`
+- CREATED: `android-ui/app/src/main/res/values/styles.xml`
+- CREATED: `android-ui/app/src/main/res/xml/capture_widget_info.xml`
+- CREATED: `android-ui/app/src/test/kotlin/app/muninn/capture/CaptureWidgetTest.kt`
+- CREATED: `android-ui/app/src/test/kotlin/app/muninn/capture/RecordingStateMachineTest.kt`
 
 ----
 

@@ -59,6 +59,5 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 
-- Restructure the repository as a monorepo with separate API, web UI, mobile
-  UI, documentation, and infrastructure components.
+- Restructure the repository as a monorepo with separate API, web UI, Android UI, documentation, and infrastructure components.
 - Replace the original API package layout with the new API service and worker architecture.

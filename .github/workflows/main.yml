@@ -23,7 +23,7 @@ jobs:
     outputs:
       api: ${{ steps.filter.outputs.api }}
       web: ${{ steps.filter.outputs.web }}
-      mobile: ${{ steps.filter.outputs.mobile }}
+      android: ${{ steps.filter.outputs.android }}
       infra: ${{ steps.filter.outputs.infra }}
       docs: ${{ steps.filter.outputs.docs }}
       ci: ${{ steps.filter.outputs.ci }}
@@ -40,8 +40,8 @@ jobs:
             - 'api/**'
           web:
             - 'web-ui/**'
-          mobile:
-            - 'mobile-ui/**'
+          android:
+            - 'android-ui/**'
           infra:
             - 'infra/**'
           docs:
@@ -112,10 +112,10 @@ jobs:
     - name: Run web quality checks
       run: make -C web-ui qa
 
-  mobile:
-    name: Mobile UI
+  android:
+    name: Android UI
     needs: changes
-    if: needs.changes.outputs.mobile == 'true' || needs.changes.outputs.ci == 'true' || github.event_name == 'push'
+    if: needs.changes.outputs.android == 'true' || needs.changes.outputs.ci == 'true' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -132,8 +132,8 @@ jobs:
 
     # Android SDK is preinstalled on ubuntu-latest runners.
     # Instrumented tests (qa/instrumented) need an emulator and are not run here.
-    - name: Run mobile lint and unit tests
-      working-directory: mobile-ui
+    - name: Run android lint and unit tests
+      working-directory: android-ui
       run: |
         make qa/lint
         make qa/test
@@ -143,7 +143,7 @@ jobs:
       if: always()
       with:
         name: android-lint-report
-        path: mobile-ui/app/build/reports/lint-results-debug.html
+        path: android-ui/app/build/reports/lint-results-debug.html
         if-no-files-found: ignore
 
   infra:
@@ -201,7 +201,7 @@ jobs:
 
   qa-summary:
     name: QA summary
-    needs: [ api, web, mobile, infra, docs ]
+    needs: [ api, web, android, infra, docs ]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

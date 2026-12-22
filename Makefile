@@ -4,7 +4,7 @@ default: help
 
 qa: qa/full  ## Shortcut for qa/full
 
-qa/full: qa/api qa/web qa/mobile  ## Run the full set of quality checks
+qa/full: qa/api qa/web qa/android  ## Run the full set of quality checks
 	@echo "All quality checks pass!"
 
 qa/api:  ## Run api quality checks
@@ -13,8 +13,8 @@ qa/api:  ## Run api quality checks
 qa/web:  ## Run web quality checks
 	$(MAKE) -C web-ui check
 
-qa/mobile:  ## Run mobile quality checks
-	$(MAKE) -C mobile-ui qa
+qa/android:  ## Run Android quality checks
+	$(MAKE) -C android-ui qa
 
 
 ## ==== Container Images ================================================================================================
@@ -27,13 +27,39 @@ images/build:  ## Build separate API and web UI images
 ## ==== Local Development ==============================================================================================
 
 DEVSPACE_NS ?= muninn-local
+DEV_API_PORT ?= 15000
 DEV_WEB_PORT ?= 14173
+DEV_APK_PORT ?= 18880
+MUNINN_API_BASE_URL ?= http://10.0.2.2:5000
+MUNINN_OIDC_ISSUER_URL ?= http://10.0.2.2:18180/realms/master
+ADB_SERIAL ?=
+ADB_ARGS := $(if $(ADB_SERIAL),-s $(ADB_SERIAL),)
 
 dev/preflight:
 	@scripts/dev_preflight.py $(DEVSPACE_NS) $(DEV_WEB_PORT)
 
-dev/up: dev/preflight web-ui/build dev/keycloak-setup  ## Build and start the local API, dependencies, and web client
-	@scripts/dev_up.py $(DEVSPACE_NS) $(DEV_WEB_PORT)
+dev/up: dev/preflight web-ui/build android-ui/build dev/keycloak-setup  ## Build and start the local dev environment
+	@DEV_API_PORT=$(DEV_API_PORT) scripts/dev_up.py $(DEVSPACE_NS) --web-port=$(DEV_WEB_PORT) --apk-port=$(DEV_APK_PORT)
+
+dev/android-deploy: export MUNINN_API_BASE_URL = http://127.0.0.1:5000
+dev/android-deploy: export MUNINN_OIDC_ISSUER_URL = http://localhost:18180/realms/master
+dev/android-deploy: dev/keycloak-setup android-ui/build  ## Build, install, configure, and launch the Android app on a USB device
+	@set -eu; \
+	command -v adb >/dev/null; \
+	adb $(ADB_ARGS) start-server; \
+	adb $(ADB_ARGS) wait-for-device; \
+	test "$$(adb $(ADB_ARGS) get-state)" = device; \
+	adb $(ADB_ARGS) reverse --remove tcp:5000 >/dev/null 2>&1 || true; \
+	adb $(ADB_ARGS) reverse tcp:5000 tcp:$(DEV_API_PORT); \
+	adb $(ADB_ARGS) reverse --remove tcp:18180 >/dev/null 2>&1 || true; \
+	adb $(ADB_ARGS) reverse tcp:18180 tcp:18180; \
+	adb $(ADB_ARGS) install -r -d android-ui/app/build/outputs/apk/debug/app-debug.apk || { \
+		adb $(ADB_ARGS) uninstall app.muninn.capture || true; \
+		adb $(ADB_ARGS) install android-ui/app/build/outputs/apk/debug/app-debug.apk; \
+	}; \
+	adb $(ADB_ARGS) shell pm grant app.muninn.capture android.permission.RECORD_AUDIO || true; \
+	adb $(ADB_ARGS) shell am force-stop app.muninn.capture; \
+	adb $(ADB_ARGS) shell monkey -p app.muninn.capture 1 >/dev/null
 
 dev/clean: export CONFIRM_MESSAGE=This deletes the entire $(DEVSPACE_NS) namespace and all deployed resources. Continue?
 dev/clean: _confirm  ## Destroy the local Muninn namespace and all deployed resources
@@ -90,9 +116,9 @@ infra: infra/default
 infra/%:  ## Dispatch to infra Makefile
 	@$(MAKE) -C infra $*
 
-mobile-ui: mobile-ui/default
-mobile-ui/%:  ## Dispatch to mobile-ui Makefile
-	@$(MAKE) -C mobile-ui $*
+android-ui: android-ui/default
+android-ui/%:  ## Dispatch to android-ui Makefile
+	@$(MAKE) -C android-ui $* MUNINN_API_BASE_URL=$(MUNINN_API_BASE_URL) MUNINN_OIDC_ISSUER_URL=$(MUNINN_OIDC_ISSUER_URL)
 
 web-ui: web-ui/default
 web-ui/%:  ## Dispatch to web-ui Makefile
@@ -119,10 +145,10 @@ help:  ## Show help message
 
 .ONESHELL:
 SHELL:=/bin/bash
-.PHONY: default qa qa/full qa/api qa/web qa/mobile images/build \
+.PHONY: default qa qa/full qa/api qa/web qa/android images/build \
 	sync sync/api sync/docs sync/web \
 	dev/preflight dev/up dev/down dev/clean dev/secrets dev/keycloak-setup dev/logs \
-	infra mobile-ui \
+	infra android-ui dev/android-deploy \
 	clean help
 
 
